@@ -1,0 +1,113 @@
+CAUGHT  fredkin_naive: drop one CNOT
+        first error: record {0: 0} resets (0,): leakage to |11> (input (1, 2))
+CAUGHT  fredkin_naive: flip one CNOT's direction
+        first error: record {0: 0} resets (0,): leakage to |11> (input (1, 2))
+CAUGHT  fredkin_naive: replace a T with Tdg (or ry_pi4 with ry_mpi4)
+        first error: record {0: 0} resets (0,): leakage to |11> (input (0, 1))
+CAUGHT  fredkin_naive: make one CNOT non-local
+        first error: layer 0: cx [(1, 2), (0, 1)] joins non-neighbors
+CAUGHT  fredkin_naive: two gates on one site in a layer
+        first error: layer 0: not vertex-disjoint [(0, 2), (1, 0), (1, 2), (1, 2)]
+CAUGHT  fredkin_naive: remove the last ancilla reset
+        first error: record {0: 1} resets (): ancilla not |0> at the end (input (0, 1))
+n/a     fredkin_naive: remove the last data CNOT after the first measurement (nothing to mutate)
+n/a     fredkin_naive: remove the feedforward CNOT of a measurement-based uncompute (nothing to mutate)
+CAUGHT  fredkin_naive: corrupt |11> subspace with final CZ(a_msb, a_lsb)
+        first error: full-register: record {0: 0} resets (0,): Kraus operator is not c * Pi_plus
+CAUGHT  parity_margolus: drop one CNOT
+        first error: record {0: 0, 1: 0, 2: 0} resets (0, 0, 0): leakage to |11> (input (1, 2))
+CAUGHT  parity_margolus: flip one CNOT's direction
+        first error: record {0: 0, 1: 0, 2: 0} resets (0, 0, 0): leakage to |11> (input (1, 2))
+CAUGHT  parity_margolus: replace a T with Tdg (or ry_pi4 with ry_mpi4)
+        first error: record {0: 0, 1: 0, 2: 0} resets (0, 0, 0): leakage to |11> (input (1, 2))
+CAUGHT  parity_margolus: make one CNOT non-local
+        first error: layer 0: cx [(1, 0), (0, 1)] joins non-neighbors
+CAUGHT  parity_margolus: two gates on one site in a layer
+        first error: layer 1: not vertex-disjoint [(0, 0), (0, 0), (0, 1), (1, 1), (1, 2)]
+CAUGHT  parity_margolus: remove the last ancilla reset
+        first error: record {0: 0, 1: 0, 2: 1} resets (0, 0): ancilla not |0> at the end (input (0, 0))
+CAUGHT  parity_margolus: remove the last data CNOT after the first measurement
+        first error: record {0: 0, 1: 0, 2: 0} resets (0, 0, 0): leakage to |11> (input (1, 2))
+n/a     parity_margolus: remove the feedforward CNOT of a measurement-based uncompute (nothing to mutate)
+CAUGHT  parity_margolus: corrupt |11> subspace with final CZ(a_msb, a_lsb)
+        first error: full-register: record {0: 0, 1: 0, 2: 0} resets (0, 0, 0): Kraus operator is not c * Pi_plus
+CAUGHT  parity_mbu: drop one CNOT
+        first error: record {0: 0, 1: 0, 2: 0, 3: 0, 4: 0} resets (0, 0, 0, 0, 0): leakage to |11> (input (1, 2))
+CAUGHT  parity_mbu: flip one CNOT's direction
+        first error: record {0: 0, 1: 0, 2: 0, 3: 0, 4: 0} resets (0, 0, 0, 0, 0): leakage to |11> (input (1, 2))
+CAUGHT  parity_mbu: replace a T with Tdg (or ry_pi4 with ry_mpi4)
+        first error: record {0: 0, 1: 0, 2: 0, 3: 0, 4: 0} resets (0, 0, 0, 0, 0): leakage to |11> (input (1, 2))
+CAUGHT  parity_mbu: make one CNOT non-local
+        first error: layer 0: cx [(1, 0), (0, 1)] joins non-neighbors
+CAUGHT  parity_mbu: two gates on one site in a layer
+        first error: layer 1: not vertex-disjoint [(0, 0), (0, 0), (0, 1), (1, 1), (1, 2)]
+CAUGHT  parity_mbu: remove the last ancilla reset
+        first error: record {0: 0, 1: 0, 2: 0, 3: 0, 4: 1} resets (0, 0, 0, 0): ancilla not |0> at the end (input (0, 0))
+CAUGHT  parity_mbu: remove the last data CNOT after the first measurement
+        first error: record {0: 0, 1: 0, 2: 0, 3: 0, 4: 0} resets (0, 0, 0, 0, 0): leakage to |11> (input (1, 2))
+CAUGHT  parity_mbu: remove the feedforward CNOT of a measurement-based uncompute
+        first error: record {0: 0, 1: 0, 2: 1, 3: 0, 4: 0} resets (0, 0, 1, 0, 0): leakage to |11> (input (1, 2))
+CAUGHT  parity_mbu: corrupt |11> subspace with final CZ(a_msb, a_lsb)
+        first error: full-register: record {0: 0, 1: 0, 2: 0, 3: 0, 4: 0} resets (0, 0, 0, 0, 0): Kraus operator is not c * Pi_plus
+CAUGHT  parity_mbu_aligned: drop one CNOT
+        first error: record {0: 0, 1: 0, 2: 0, 3: 0, 4: 0} resets (0, 0, 0, 0, 0): leakage to |11> (input (0, 1))
+CAUGHT  parity_mbu_aligned: flip one CNOT's direction
+        first error: record {0: 0, 1: 0, 2: 0, 3: 0, 4: 0} resets (0, 0, 0, 0, 0): leakage to |11> (input (0, 1))
+CAUGHT  parity_mbu_aligned: replace a T with Tdg (or ry_pi4 with ry_mpi4)
+        first error: record {0: 0, 1: 0, 2: 0, 3: 0, 4: 0} resets (0, 0, 0, 0, 0): leakage to |11> (input (1, 2))
+CAUGHT  parity_mbu_aligned: make one CNOT non-local
+        first error: layer 1: cx [(0, 0), (0, 2)] joins non-neighbors
+CAUGHT  parity_mbu_aligned: two gates on one site in a layer
+        first error: layer 1: not vertex-disjoint [(0, 0), (0, 0), (0, 1), (1, 0), (1, 1)]
+CAUGHT  parity_mbu_aligned: remove the last ancilla reset
+        first error: record {0: 0, 1: 0, 2: 0, 3: 0, 4: 1} resets (0, 0, 0, 0): ancilla not |0> at the end (input (0, 0))
+CAUGHT  parity_mbu_aligned: remove the last data CNOT after the first measurement
+        first error: record {0: 0, 1: 0, 2: 0, 3: 0, 4: 0} resets (0, 0, 0, 0, 0): leakage to |11> (input (1, 2))
+CAUGHT  parity_mbu_aligned: remove the feedforward CNOT of a measurement-based uncompute
+        first error: record {0: 0, 1: 0, 2: 1, 3: 0, 4: 0} resets (0, 0, 1, 0, 0): leakage to |11> (input (1, 2))
+CAUGHT  parity_mbu_aligned: corrupt |11> subspace with final CZ(a_msb, a_lsb)
+        first error: full-register: record {0: 0, 1: 0, 2: 0, 3: 0, 4: 0} resets (0, 0, 0, 0, 0): Kraus operator is not c * Pi_plus
+CAUGHT  parity_square: drop one CNOT
+        first error: record {0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0} resets (0, 0, 0, 0, 0, 0): leakage to |11> (input (2, 1))
+CAUGHT  parity_square: flip one CNOT's direction
+        first error: record {0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0} resets (0, 0, 0, 0, 0, 0): leakage to |11> (input (1, 2))
+CAUGHT  parity_square: replace a T with Tdg (or ry_pi4 with ry_mpi4)
+        first error: record {0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0} resets (0, 0, 0, 0, 0, 0): leakage to |11> (input (0, 1))
+CAUGHT  parity_square: make one CNOT non-local
+        first error: layer 0: cx [(0, 0), (0, 2)] joins non-neighbors
+CAUGHT  parity_square: two gates on one site in a layer
+        first error: layer 0: not vertex-disjoint [(0, 0), (0, 0), (0, 1), (1, 0), (1, 1)]
+CAUGHT  parity_square: remove the last ancilla reset
+        first error: record {0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 1} resets (0, 0, 0, 0, 0): ancilla not |0> at the end (input (0, 0))
+CAUGHT  parity_square: remove the last data CNOT after the first measurement
+        first error: record {0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0} resets (0, 0, 0, 0, 0, 0): leakage to |11> (input (1, 2))
+CAUGHT  parity_square: remove the feedforward CNOT of a measurement-based uncompute
+        first error: record {0: 0, 1: 0, 2: 0, 3: 1, 4: 0, 5: 0} resets (0, 0, 0, 1, 0, 0): leakage to |11> (input (1, 2))
+CAUGHT  parity_square: corrupt |11> subspace with final CZ(a_msb, a_lsb)
+        first error: full-register: record {0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0} resets (0, 0, 0, 0, 0, 0): Kraus operator is not c * Pi_plus
+CAUGHT  cruz_murta_bell: drop one CNOT
+        first error: record {0: 0, 1: 0} resets (0, 0): leakage to |11> (input (1, 2))
+CAUGHT  cruz_murta_bell: flip one CNOT's direction
+        first error: record {0: 0, 1: 0} resets (0, 0): leakage to |11> (input (1, 2))
+CAUGHT  cruz_murta_bell: replace a T with Tdg (or ry_pi4 with ry_mpi4)
+        first error: record {0: 0, 1: 0} resets (0, 0): leakage to |11> (input (0, 1))
+CAUGHT  cruz_murta_bell: make one CNOT non-local
+        first error: layer 1: cx [(0, 0), (0, 2)] joins non-neighbors
+CAUGHT  cruz_murta_bell: two gates on one site in a layer
+        first error: layer 0: not vertex-disjoint [(0, 0), (0, 2), (0, 2), (1, 2)]
+CAUGHT  cruz_murta_bell: remove the last ancilla reset
+        first error: record {0: 0, 1: 1} resets (0,): ancilla not |0> at the end (input (0, 1))
+CAUGHT  cruz_murta_bell: remove the last data CNOT after the first measurement
+        first error: record {0: 0, 1: 0} resets (0, 0): leakage to |11> (input (1, 2))
+n/a     cruz_murta_bell: remove the feedforward CNOT of a measurement-based uncompute (nothing to mutate)
+CAUGHT  cruz_murta_bell: corrupt |11> subspace with final CZ(a_msb, a_lsb)
+        first error: full-register: record {0: 0, 1: 0} resets (0, 0): Kraus operator is not c * Pi_plus
+unmutated run of verify.py:
+        PASS fredkin_naive: 34 CNOTs, CNOT depth 30
+        PASS parity_margolus: 17 CNOTs, CNOT depth 15
+        PASS parity_mbu: 16 CNOTs, CNOT depth 14
+        PASS parity_mbu_aligned: 16 CNOTs, CNOT depth 11
+        PASS parity_square: 16 CNOTs, CNOT depth 9
+        PASS cruz_murta_bell: 17 CNOTs, CNOT depth 9
+        ALL PASS
+MUTATION TEST PASSED

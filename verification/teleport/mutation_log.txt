@@ -1,0 +1,79 @@
+CAUGHT  L=2: drop the conditioned X correction
+        first error: record {5: 0, 6: 1}: amplitude on basis 0100 (reference, path L..0) outside c * Phi+ x |0..0>
+CAUGHT  L=3: drop the conditioned X correction
+        first error: record {5: 0, 6: 0, 7: 1}: amplitude on basis 01000 (reference, path L..0) outside c * Phi+ x |0..0>
+CAUGHT  L=4: drop the conditioned X correction
+        first error: record {5: 0, 6: 0, 7: 0, 8: 1}: amplitude on basis 010000 (reference, path L..0) outside c * Phi+ x |0..0>
+CAUGHT  L=7: drop the conditioned X correction
+        first error: record {5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 1}: amplitude on basis 010000000 (reference, path L..0) outside c * Phi+ x |0..0>
+CAUGHT  L=8: drop the conditioned X correction
+        first error: record {5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 1}: amplitude on basis 0100000000 (reference, path L..0) outside c * Phi+ x |0..0>
+CAUGHT  L=1: drop the conditioned Z correction
+        first error: record {5: 1}: amplitudes 0.5000+0.0000j and -0.5000+0.0000j on |0,0> and |1,1> differ, so the map is not c * identity
+CAUGHT  L=2: drop the conditioned Z correction
+        first error: record {5: 1, 6: 0}: amplitudes 0.3536-0.0000j and -0.3536+0.0000j on |0,0> and |1,1> differ, so the map is not c * identity
+CAUGHT  L=3: drop the conditioned Z correction
+        first error: record {5: 0, 6: 1, 7: 0}: amplitudes 0.2500+0.0000j and -0.2500+0.0000j on |0,0> and |1,1> differ, so the map is not c * identity
+CAUGHT  L=8: drop the conditioned Z correction
+        first error: record {5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 1, 12: 0}: amplitudes 0.0442-0.0000j and -0.0442+0.0000j on |0,0> and |1,1> differ, so the map is not c * identity
+CAUGHT  L=9: drop the conditioned Z correction
+        first error: record {5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 1, 13: 0}: amplitudes 0.0312+0.0000j and -0.0312+0.0000j on |0,0> and |1,1> differ, so the map is not c * identity
+CAUGHT  L=3: drop one bit from the Z correction's condition
+        first error: record {5: 1, 6: 0, 7: 0}: amplitudes 0.2500+0.0000j and -0.2500+0.0000j on |0,0> and |1,1> differ, so the map is not c * identity
+CAUGHT  L=4: drop one bit from the Z correction's condition
+        first error: record {5: 1, 6: 0, 7: 0, 8: 0}: amplitudes 0.1768-0.0000j and -0.1768+0.0000j on |0,0> and |1,1> differ, so the map is not c * identity
+CAUGHT  L=8: drop one bit from the Z correction's condition
+        first error: record {5: 1, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0}: amplitudes 0.0442-0.0000j and -0.0442+0.0000j on |0,0> and |1,1> differ, so the map is not c * identity
+CAUGHT  L=9: drop one bit from the Z correction's condition
+        first error: record {5: 1, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0, 13: 0}: amplitudes 0.0312+0.0000j and -0.0312+0.0000j on |0,0> and |1,1> differ, so the map is not c * identity
+CAUGHT  L=1: flip one CNOT's direction
+        first error: record {5: 0}: amplitude on basis 100 (reference, path L..0) outside c * Phi+ x |0..0>
+CAUGHT  L=2: flip one CNOT's direction
+        first error: record {5: 0, 6: 0}: amplitude on basis 1000 (reference, path L..0) outside c * Phi+ x |0..0>
+CAUGHT  L=3: flip one CNOT's direction
+        first error: record {5: 0, 6: 0, 7: 0}: amplitude on basis 10000 (reference, path L..0) outside c * Phi+ x |0..0>
+CAUGHT  L=8: flip one CNOT's direction
+        first error: record {5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0}: amplitude on basis 1000000000 (reference, path L..0) outside c * Phi+ x |0..0>
+CAUGHT  L=9: flip one CNOT's direction
+        first error: record {5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0, 13: 0}: amplitude on basis 10000000000 (reference, path L..0) outside c * Phi+ x |0..0>
+CAUGHT  L=1: skip one reset
+        first error: record {5: 1}: amplitude on basis 001 (reference, path L..0) outside c * Phi+ x |0..0>
+CAUGHT  L=2: skip one reset
+        first error: record {5: 1, 6: 0}: amplitude on basis 0001 (reference, path L..0) outside c * Phi+ x |0..0>
+CAUGHT  L=3: skip one reset
+        first error: record {5: 1, 6: 0, 7: 0}: amplitude on basis 00001 (reference, path L..0) outside c * Phi+ x |0..0>
+CAUGHT  L=8: skip one reset
+        first error: record {5: 1, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0}: amplitude on basis 0000000001 (reference, path L..0) outside c * Phi+ x |0..0>
+CAUGHT  L=9: skip one reset
+        first error: record {5: 1, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0, 13: 0}: amplitude on basis 00000000001 (reference, path L..0) outside c * Phi+ x |0..0>
+CAUGHT  L=1: drop one Hadamard
+        first error: record {5: 0}: amplitudes 0.7071-0.0000j and 0.0000+0.0000j on |0,0> and |1,1> differ, so the map is not c * identity
+CAUGHT  L=2: drop one Hadamard
+        first error: record {5: 0, 6: 0}: amplitudes 0.5000+0.0000j and 0.0000+0.0000j on |0,0> and |1,1> differ, so the map is not c * identity
+CAUGHT  L=3: drop one Hadamard
+        first error: record {5: 0, 6: 0, 7: 0}: amplitudes 0.3536-0.0000j and 0.0000+0.0000j on |0,0> and |1,1> differ, so the map is not c * identity
+CAUGHT  L=8: drop one Hadamard
+        first error: record {5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0}: amplitudes 0.0625+0.0000j and 0.0000+0.0000j on |0,0> and |1,1> differ, so the map is not c * identity
+CAUGHT  L=9: drop one Hadamard
+        first error: record {5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0, 13: 0}: amplitudes 0.0442-0.0000j and 0.0000+0.0000j on |0,0> and |1,1> differ, so the map is not c * identity
+CAUGHT  L=2: CNOT between non-consecutive path sites
+        first error: layer 2: cx [(0, 0), (0, 2)] does not join consecutive path sites
+CAUGHT  L=3: CNOT between non-consecutive path sites
+        first error: layer 1: not vertex-disjoint [(0, 0), (0, 2), (0, 2), (1, 2)]
+CAUGHT  L=8: CNOT between non-consecutive path sites
+        first error: layer 1: not vertex-disjoint [(0, 1), (1, 2), (1, 2), (2, 2), (2, 3), (2, 4), (3, 4), (4, 4)]
+PASS  L= 1  CNOTs  1  CNOT depth 1  layers 5  measurements  1  records 2
+PASS  L= 2  CNOTs  2  CNOT depth 2  layers 7  measurements  2  records 4
+PASS  L= 3  CNOTs  3  CNOT depth 2  layers 7  measurements  3  records 8
+PASS  L= 4  CNOTs  4  CNOT depth 2  layers 7  measurements  4  records 16
+PASS  L= 5  CNOTs  5  CNOT depth 2  layers 7  measurements  5  records 32
+PASS  L= 6  CNOTs  6  CNOT depth 2  layers 7  measurements  6  records 64
+PASS  L= 7  CNOTs  7  CNOT depth 2  layers 7  measurements  7  records 128
+PASS  L= 8  CNOTs  8  CNOT depth 2  layers 7  measurements  8  records 256
+PASS  L= 9  CNOTs  9  CNOT depth 2  layers 7  measurements  9  records 512
+PASS  L=10  CNOTs 10  CNOT depth 2  layers 7  measurements 10  records 1024
+PASS  L=11  CNOTs 11  CNOT depth 2  layers 7  measurements 11  records 2048
+PASS  L=12  CNOTs 12  CNOT depth 2  layers 7  measurements 12  records 4096
+ALL PASS  teleport L = 1..12: identity channel onto path[-1] for every record, other sites |0>
+PASS  unmutated gadgets
+ALL MUTATIONS CAUGHT

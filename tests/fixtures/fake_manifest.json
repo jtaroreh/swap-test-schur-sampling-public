@@ -1,0 +1,228 @@
+{
+ "templates": [
+  {
+   "name": "fake",
+   "kind": "swap_test",
+   "roles": {
+    "a_msb": [
+     0,
+     0
+    ],
+    "a_lsb": [
+     1,
+     0
+    ],
+    "b_msb": [
+     0,
+     1
+    ],
+    "b_lsb": [
+     1,
+     1
+    ],
+    "anc0": [
+     0,
+     2
+    ]
+   },
+   "final_roles": {
+    "a_msb": [
+     0,
+     0
+    ],
+    "a_lsb": [
+     1,
+     0
+    ],
+    "b_msb": [
+     0,
+     1
+    ],
+    "b_lsb": [
+     1,
+     1
+    ]
+   },
+   "layers": [
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "x",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "measure",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": 0,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "x",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": [
+       0
+      ]
+     }
+    ]
+   ],
+   "outcome_cbits": [
+    0
+   ],
+   "num_cbits": 1,
+   "cnot_count": 2,
+   "cnot_depth": 2
+  },
+  {
+   "name": "fake_exchange",
+   "kind": "swap_test",
+   "roles": {
+    "a_msb": [
+     0,
+     0
+    ],
+    "a_lsb": [
+     1,
+     0
+    ],
+    "b_msb": [
+     0,
+     1
+    ],
+    "b_lsb": [
+     1,
+     1
+    ],
+    "anc0": [
+     0,
+     2
+    ]
+   },
+   "final_roles": {
+    "a_msb": [
+     0,
+     1
+    ],
+    "a_lsb": [
+     1,
+     1
+    ],
+    "b_msb": [
+     0,
+     0
+    ],
+    "b_lsb": [
+     1,
+     0
+    ]
+   },
+   "layers": [
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "measure",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": 0,
+      "condition": []
+     }
+    ]
+   ],
+   "outcome_cbits": [
+    0
+   ],
+   "num_cbits": 1,
+   "cnot_count": 2,
+   "cnot_depth": 2
+  }
+ ]
+}

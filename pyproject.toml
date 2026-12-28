@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "swap-test-schur-sampling"
+version = "0.2.0"
+description = "Weak Schur sampling of qutrits from pairwise SWAP tests on a 2D qubit grid"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0",
+    "scipy>=1.14",
+    "sympy>=1.13",
+    "matplotlib>=3.9",
+]
+
+[project.optional-dependencies]
+qiskit = ["qiskit>=2.0"]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

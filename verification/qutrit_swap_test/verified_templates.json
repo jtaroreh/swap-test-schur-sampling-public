@@ -1,0 +1,5187 @@
+{
+ "templates": [
+  {
+   "name": "fredkin_naive",
+   "kind": "swap_test",
+   "roles": {
+    "a_msb": [
+     0,
+     2
+    ],
+    "a_lsb": [
+     0,
+     1
+    ],
+    "b_msb": [
+     1,
+     2
+    ],
+    "b_lsb": [
+     1,
+     1
+    ],
+    "anc0": [
+     1,
+     0
+    ]
+   },
+   "final_roles": {
+    "a_msb": [
+     0,
+     2
+    ],
+    "a_lsb": [
+     0,
+     1
+    ],
+    "b_msb": [
+     1,
+     2
+    ],
+    "b_lsb": [
+     1,
+     1
+    ],
+    "anc0": [
+     1,
+     0
+    ]
+   },
+   "layers": [
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        2
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "tdg",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "t",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        2
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "tdg",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "t",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "t",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "t",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "tdg",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        2
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "tdg",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "t",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "tdg",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        1
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "t",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "t",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "t",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "tdg",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "measure",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": 0,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "reset",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ]
+   ],
+   "outcome_cbits": [
+    0
+   ],
+   "num_cbits": 1,
+   "cnot_count": 34,
+   "cnot_depth": 30,
+   "full_register_verified": true
+  },
+  {
+   "name": "parity_margolus",
+   "kind": "swap_test",
+   "roles": {
+    "a_msb": [
+     0,
+     0
+    ],
+    "anc0": [
+     0,
+     1
+    ],
+    "b_msb": [
+     0,
+     2
+    ],
+    "a_lsb": [
+     1,
+     0
+    ],
+    "anc1": [
+     1,
+     1
+    ],
+    "b_lsb": [
+     1,
+     2
+    ]
+   },
+   "final_roles": {
+    "a_msb": [
+     0,
+     0
+    ],
+    "anc0": [
+     0,
+     1
+    ],
+    "b_msb": [
+     0,
+     2
+    ],
+    "a_lsb": [
+     1,
+     0
+    ],
+    "anc1": [
+     1,
+     1
+    ],
+    "b_lsb": [
+     1,
+     2
+    ]
+   },
+   "layers": [
+    [
+     {
+      "name": "ry_pi4",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "ry_pi4",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "measure",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": 0,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "z",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": [
+       0
+      ]
+     },
+     {
+      "name": "reset",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "ry_pi4",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "ry_mpi4",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "ry_pi4",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "ry_mpi4",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "ry_mpi4",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "ry_mpi4",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "measure",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": 1,
+      "condition": []
+     },
+     {
+      "name": "ry_pi4",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "reset",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "ry_pi4",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "ry_mpi4",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "ry_mpi4",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "measure",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": 2,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "z",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": [
+       2
+      ]
+     },
+     {
+      "name": "reset",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ]
+   ],
+   "outcome_cbits": [
+    1
+   ],
+   "num_cbits": 3,
+   "cnot_count": 17,
+   "cnot_depth": 15,
+   "full_register_verified": true
+  },
+  {
+   "name": "parity_mbu",
+   "kind": "swap_test",
+   "roles": {
+    "a_msb": [
+     0,
+     0
+    ],
+    "anc0": [
+     0,
+     1
+    ],
+    "b_msb": [
+     0,
+     2
+    ],
+    "a_lsb": [
+     1,
+     0
+    ],
+    "anc1": [
+     1,
+     1
+    ],
+    "b_lsb": [
+     1,
+     2
+    ]
+   },
+   "final_roles": {
+    "a_msb": [
+     0,
+     0
+    ],
+    "anc0": [
+     0,
+     1
+    ],
+    "b_msb": [
+     0,
+     2
+    ],
+    "a_lsb": [
+     1,
+     0
+    ],
+    "anc1": [
+     1,
+     1
+    ],
+    "b_lsb": [
+     1,
+     2
+    ]
+   },
+   "layers": [
+    [
+     {
+      "name": "ry_pi4",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "ry_pi4",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "measure",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": 0,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "z",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": [
+       0
+      ]
+     },
+     {
+      "name": "reset",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "ry_pi4",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "ry_mpi4",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "ry_pi4",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "ry_mpi4",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "ry_mpi4",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "ry_mpi4",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "measure",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": 1,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "reset",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "measure",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": 2,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "reset",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": [
+       2
+      ]
+     }
+    ],
+    [
+     {
+      "name": "measure",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": 3,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "z",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": [
+       3
+      ]
+     },
+     {
+      "name": "reset",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "measure",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": 4,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "z",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": [
+       4
+      ]
+     },
+     {
+      "name": "reset",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ]
+   ],
+   "outcome_cbits": [
+    1
+   ],
+   "num_cbits": 5,
+   "cnot_count": 16,
+   "cnot_depth": 14,
+   "full_register_verified": true
+  },
+  {
+   "name": "parity_mbu_aligned",
+   "kind": "swap_test",
+   "roles": {
+    "a_msb": [
+     0,
+     0
+    ],
+    "anc0": [
+     0,
+     1
+    ],
+    "b_msb": [
+     0,
+     2
+    ],
+    "a_lsb": [
+     1,
+     0
+    ],
+    "anc1": [
+     1,
+     1
+    ],
+    "b_lsb": [
+     1,
+     2
+    ]
+   },
+   "final_roles": {
+    "a_msb": [
+     0,
+     0
+    ],
+    "anc0": [
+     0,
+     1
+    ],
+    "b_msb": [
+     0,
+     2
+    ],
+    "a_lsb": [
+     1,
+     0
+    ],
+    "anc1": [
+     1,
+     1
+    ],
+    "b_lsb": [
+     1,
+     2
+    ]
+   },
+   "layers": [
+    [
+     {
+      "name": "ry_pi4",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "ry_pi4",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "measure",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": 0,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "z",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": [
+       0
+      ]
+     },
+     {
+      "name": "reset",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "ry_pi4",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "ry_pi4",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "ry_mpi4",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "ry_mpi4",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "ry_mpi4",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "ry_mpi4",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "measure",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": 1,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "reset",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "measure",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": 2,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "reset",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": [
+       2
+      ]
+     }
+    ],
+    [
+     {
+      "name": "measure",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": 3,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "z",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": [
+       3
+      ]
+     },
+     {
+      "name": "reset",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "measure",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": 4,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "z",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": [
+       4
+      ]
+     },
+     {
+      "name": "reset",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ]
+   ],
+   "outcome_cbits": [
+    1
+   ],
+   "num_cbits": 5,
+   "cnot_count": 16,
+   "cnot_depth": 11,
+   "full_register_verified": true
+  },
+  {
+   "name": "parity_square",
+   "kind": "swap_test",
+   "roles": {
+    "a_msb": [
+     0,
+     0
+    ],
+    "b_msb": [
+     0,
+     1
+    ],
+    "anc0": [
+     0,
+     2
+    ],
+    "a_lsb": [
+     1,
+     0
+    ],
+    "b_lsb": [
+     1,
+     1
+    ],
+    "anc1": [
+     1,
+     2
+    ]
+   },
+   "final_roles": {
+    "a_msb": [
+     0,
+     0
+    ],
+    "b_msb": [
+     0,
+     1
+    ],
+    "anc0": [
+     0,
+     2
+    ],
+    "a_lsb": [
+     1,
+     0
+    ],
+    "b_lsb": [
+     1,
+     1
+    ],
+    "anc1": [
+     1,
+     2
+    ]
+   },
+   "layers": [
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "measure",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": 0,
+      "condition": []
+     },
+     {
+      "name": "measure",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": 1,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "z",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": [
+       0
+      ]
+     },
+     {
+      "name": "reset",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "z",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": [
+       1
+      ]
+     },
+     {
+      "name": "reset",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "ry_pi4",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "ry_pi4",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "ry_pi4",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "ry_pi4",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "ry_mpi4",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "ry_mpi4",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "ry_mpi4",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "ry_mpi4",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "measure",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": 2,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "reset",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "measure",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": 3,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "reset",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "measure",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": 4,
+      "condition": []
+     },
+     {
+      "name": "measure",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": 5,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "reset",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "reset",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        0
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": [
+       3
+      ]
+     }
+    ],
+    [
+     {
+      "name": "z",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": [
+       4
+      ]
+     },
+     {
+      "name": "z",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": [
+       4
+      ]
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        0
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "z",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": [
+       5
+      ]
+     },
+     {
+      "name": "z",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": [
+       5
+      ]
+     }
+    ]
+   ],
+   "outcome_cbits": [
+    2
+   ],
+   "num_cbits": 6,
+   "cnot_count": 16,
+   "cnot_depth": 9,
+   "full_register_verified": true
+  },
+  {
+   "name": "cruz_murta_bell",
+   "kind": "swap_test",
+   "roles": {
+    "anc0": [
+     0,
+     0
+    ],
+    "a_msb": [
+     0,
+     1
+    ],
+    "b_msb": [
+     0,
+     2
+    ],
+    "anc1": [
+     1,
+     0
+    ],
+    "a_lsb": [
+     1,
+     1
+    ],
+    "b_lsb": [
+     1,
+     2
+    ]
+   },
+   "final_roles": {
+    "anc0": [
+     0,
+     0
+    ],
+    "a_msb": [
+     0,
+     1
+    ],
+    "b_msb": [
+     0,
+     2
+    ],
+    "anc1": [
+     1,
+     0
+    ],
+    "a_lsb": [
+     1,
+     1
+    ],
+    "b_lsb": [
+     1,
+     2
+    ]
+   },
+   "layers": [
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "sdg",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "sdg",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        0
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "x",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "x",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "sxdg",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "sxdg",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "sdg",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "sdg",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "s",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "s",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "sxdg",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "tdg",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "sxdg",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "tdg",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "s",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "z",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "s",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "z",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "s",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "s",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "t",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "tdg",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "t",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "tdg",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "t",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "z",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "t",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "z",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "t",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "t",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        1
+       ],
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        1
+       ],
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "s",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "x",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "s",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "s",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "x",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "s",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "t",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "sx",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "t",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "sx",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "s",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "s",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "s",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "s",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "measure",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": 0,
+      "condition": []
+     },
+     {
+      "name": "measure",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": 1,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "s",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "s",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "reset",
+      "sites": [
+       [
+        0,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "reset",
+      "sites": [
+       [
+        1,
+        0
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "t",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "t",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "h",
+      "sites": [
+       [
+        0,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "h",
+      "sites": [
+       [
+        1,
+        2
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "cx",
+      "sites": [
+       [
+        0,
+        2
+       ],
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "cx",
+      "sites": [
+       [
+        1,
+        2
+       ],
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ],
+    [
+     {
+      "name": "sxdg",
+      "sites": [
+       [
+        0,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     },
+     {
+      "name": "sxdg",
+      "sites": [
+       [
+        1,
+        1
+       ]
+      ],
+      "cbit": null,
+      "condition": []
+     }
+    ]
+   ],
+   "outcome_cbits": [
+    0,
+    1
+   ],
+   "num_cbits": 2,
+   "cnot_count": 17,
+   "cnot_depth": 9,
+   "full_register_verified": true
+  }
+ ]
+}

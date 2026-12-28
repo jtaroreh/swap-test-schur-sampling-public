@@ -1,0 +1,100 @@
+{
+ "proven": [
+  {
+   "L": 1,
+   "cnot_count": 1,
+   "cnot_depth": 1,
+   "measurements": 1,
+   "resets": 1,
+   "layers": 5
+  },
+  {
+   "L": 2,
+   "cnot_count": 2,
+   "cnot_depth": 2,
+   "measurements": 2,
+   "resets": 2,
+   "layers": 7
+  },
+  {
+   "L": 3,
+   "cnot_count": 3,
+   "cnot_depth": 2,
+   "measurements": 3,
+   "resets": 3,
+   "layers": 7
+  },
+  {
+   "L": 4,
+   "cnot_count": 4,
+   "cnot_depth": 2,
+   "measurements": 4,
+   "resets": 4,
+   "layers": 7
+  },
+  {
+   "L": 5,
+   "cnot_count": 5,
+   "cnot_depth": 2,
+   "measurements": 5,
+   "resets": 5,
+   "layers": 7
+  },
+  {
+   "L": 6,
+   "cnot_count": 6,
+   "cnot_depth": 2,
+   "measurements": 6,
+   "resets": 6,
+   "layers": 7
+  },
+  {
+   "L": 7,
+   "cnot_count": 7,
+   "cnot_depth": 2,
+   "measurements": 7,
+   "resets": 7,
+   "layers": 7
+  },
+  {
+   "L": 8,
+   "cnot_count": 8,
+   "cnot_depth": 2,
+   "measurements": 8,
+   "resets": 8,
+   "layers": 7
+  },
+  {
+   "L": 9,
+   "cnot_count": 9,
+   "cnot_depth": 2,
+   "measurements": 9,
+   "resets": 9,
+   "layers": 7
+  },
+  {
+   "L": 10,
+   "cnot_count": 10,
+   "cnot_depth": 2,
+   "measurements": 10,
+   "resets": 10,
+   "layers": 7
+  },
+  {
+   "L": 11,
+   "cnot_count": 11,
+   "cnot_depth": 2,
+   "measurements": 11,
+   "resets": 11,
+   "layers": 7
+  },
+  {
+   "L": 12,
+   "cnot_count": 12,
+   "cnot_depth": 2,
+   "measurements": 12,
+   "resets": 12,
+   "layers": 7
+  }
+ ]
+}
