@@ -1,0 +1,520 @@
+\documentclass[11pt]{article}
+
+% ---------- Page layout ----------
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ---------- Math, figures, tables ----------
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\graphicspath{{../../results/v3/figures/}}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{xcolor}
+
+% ---------- References and links ----------
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+% ---------- Theorem environments ----------
+\newtheorem{theorem}{Theorem}
+\newtheorem{remark}{Remark}
+
+% ---------- Shortcuts ----------
+\newcommand{\eps}{\epsilon}
+\newcommand{\NSWAP}{N_{\mathrm{SWAP}}}
+\newcommand{\Hil}{\mathcal{H}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\todo}[1]{{\color{red}[#1]}}
+
+\title{Routing Weak Schur Sampling with Exchange Symmetry from SWAP Tests}
+\author{Joel Taroreh \and Prerit Bucha \and Rene Villarreal}
+\date{December 2026}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Brahmachari, Jakab, Pfister, and Marvian~(BJPM26)~\cite{BJPM26} showed that random pairwise SWAP tests combined with classical bookkeeping implement Schur sampling on $n$ qudits without a coherent quantum Schur transform.
+Their analysis counts abstract SWAP tests rather than physical two-qubit gates on a nearest-neighbor qubit lattice.
+Here we extend our UC Berkeley C191A study of the qutrit ($d = 3$) case into a compiled, verified, and benchmarked 2D square-grid implementation.
+First, we summarize the $d = 3$ complexity upper bound $\NSWAP \le 12 M \ln(6M/\eps)$ with $M = \lceil 54 n \ln(4en/\eps) \rceil$ and show how column height $d = 3$ restricts multi-test growth to block size $k = 2$.
+Second, we verify six $2 \times 3$ nearest-neighbor SWAP-test templates over exact $\mathbb{Q}(\sqrt{2}, i)$ arithmetic on both the $9$-dimensional encoded subspace and the full $16$-dimensional two-qubit register space, including a $|11\rangle$-only phase-corruption mutation test.
+We compare our $16$-CNOT measurement-based-uncomputation template (\texttt{parity\_mbu\_aligned}, CNOT depth $11$, $8$ T gates, $5$ measurements) against an external $17$-CNOT unitary-Fredkin comparator (\texttt{cruz\_murta\_bell}, CNOT depth $9$, $14$ T gates, $2$ measurements, $0$ conditioned gates).
+Third, we restore the Section~VI random permutations of BJPM26 in our protocol engine via a zero-gate classical virtual frame (\texttt{mode="faithful"}), matching physical tensor transposition to $< 10^{-12}$ on $n = 3, 4$ and removing cross-block coherence between $(1,1,1)$ and $(2,1)$ ($< 10^{-14}$ vs.\ $> 0.2$ in the legacy engine).
+% [HUMAN REVIEW REQUIRED] Abstract updated with v3 hardened findings, pure-input k=1 measurement, Path C transfer, telemetry, alpha/T-count, and validated scaling.
+\textbf{[HUMAN REVIEW REQUIRED]} Fourth, we formalize symmetry-aware pair relabeling on a certified transposition state $F_t$ with an external reference $R$ (agent-drafted and audited across Hydrogen tiers, awaiting human verification) and verify $< 10^{-14}$ state invariance and $> 0.1$ failure on invalidated relabels.
+\textbf{[HUMAN REVIEW REQUIRED]} Fifth, in a hardened $8{,}460$-row v3 evaluation ($600$ exact faithful traces in Suite~1 at $n \in \{4,6,8,10\}$ plus $60$ validated-model traces in Suite~2 at $n \in \{12,16,24,32\}$; $0$ errors, $0$ validator failures, $0$ cutoffs), pure \texttt{relabel} saves $+392.64$ routing CNOTs ($+14.55\%$, with moves) on Suite~1 pooled ($N = 600$; $+896.00$ / $+28.55\%$ on \texttt{parity\_mbu\_aligned}, \texttt{mixed}, $\eps = 0.1$), while \texttt{line\_up} alone has no effect ($-6.47$, 95\% CI $[-33.37, +19.11]$) yet synergizes strongly with \texttt{relabel} (interaction $-327.91$ $[-381.33, -276.48]$; \texttt{relabel} with \texttt{line\_up} and moves saves $+720.55$ / $+26.65\%$).
+Transferring the exact same \texttt{FreshSymmetryTracker} into Qiskit's \texttt{SabreSwap} (\texttt{trials=8}, Path~C \texttt{LightSabreOnlineRelabel}) cuts routing CNOTs by $+352.51$ ($+13.49\%$ \texttt{3cx}, $+13.82\%$ \texttt{2cx}, $+13.72\%$ \texttt{02cx}) on Suite~1 pooled and $+2{,}060.60$ ($+11.58\%$) on Suite~2 \texttt{mixed}.
+Against hardened online LightSABRE with 2-CNOT post-pass, \texttt{ours\_cm\_11\_m1} wins on Suite~1 pooled (\texttt{3cx}: $+26.23\%$ vs.\ \texttt{mean3}, $+20.49\%$ vs.\ \texttt{best3}, $+24.08\%$ vs.\ \texttt{compact}, $+12.27\%$ vs.\ \texttt{relabel}; \texttt{2cx}: $+21.88\%$/$+15.99\%$/$+19.59\%$/$+6.64\%$).
+We disclose where hardened LightSABRE ties or wins: Suite~1 \texttt{pure} (\texttt{best3} $-60.05$ \texttt{3cx}, $-107.29$ \texttt{2cx}; \texttt{mean3} $-30.11$ \texttt{2cx}), Suite~2 \texttt{mixed} (\texttt{ls\_online\_cm\_relabel} ties on \texttt{3cx} at $+328.73$ $[-36.04, +676.27]$ and wins on \texttt{2cx} at $-502.90$), Suite~2 \texttt{pure} (both \texttt{ls\_online\_cm\_t8\_s0} $-478.60$ and \texttt{ls\_online\_cm\_relabel} $-421.50$ beat \texttt{ours\_cm\_11\_m1}), and the non-causal offline oracle \texttt{ls\_offline\_cm\_t8} ($-172.22$, $-9.51\%$ routing on Suite~1 pooled).
+On the \texttt{pure} $(1,0,0)$ boundary across $n = 4\text{--}10$ ($N = 120$), relabeling yields positive $k = 1$ anchor-hopping savings (\texttt{ours\_cm\_00\_m1 $-$ ours\_cm\_10\_m1} $= +66.47$ CNOTs, 95\% CI $[+46.73, +86.56]$, $+7.70\%$, $100.0\%$ from $k = 1$, mean $|F_t| = 0.9802$, mean lifetime $0.0000$), while \texttt{ls\_online\_cm\_t8\_s0 $-$ ls\_online\_cm\_relabel} spans $0$ ($+12.75$ $[-8.20, +33.70]$).
+Mechanism telemetry records $0.98\text{--}0.99$ opportunities per test, with $k = 2$ producing $95.5\%$ (\texttt{mixed}), $97.3\%$ (\texttt{uniform}), $68.9\%$ (\texttt{near\_pure}), and $0.0\%$ (\texttt{pure}) of immediate savings; \texttt{ours\_cm\_11\_m1} crosses \texttt{ours\_mbu\_11\_m1} at $\alpha_{\mathrm{cross}} = 0.1603$ (\texttt{mixed}, $\eps = 0.1$; $0.1763$ pooled), while MBU cuts T-count by $42.86\%$ ($14$ vs.\ $8$ T/test).
+Finally, we retain continuity with our legacy v1 primary suite, where our stacked optimizations cut CNOTs by $71.3\%$ relative to the specialized skipping baseline \texttt{skip\_naive} ($94.3\%$ relative to \texttt{baseline\_static}), and correct an error in the submitted report by placing the measurement-weighted crossover against \texttt{skip\_naive} near $\alpha = 3.6$ so that \texttt{stack\_a6} loses at $\alpha = 5$ rather than $\alpha = 0$.
+\end{abstract}
+
+\section{Introduction and Condensed Background}\label{sec:background}
+
+Standard quantum state tomography reconstructs a full $d \times d$ density matrix $\rho$ from copies of an unknown state, which scales poorly when only spectral properties such as purity $\Tr(\rho^2)$ or von Neumann entropy $S(\rho) = -\sum_i r_i \ln r_i$ are required.
+Given $n$ identical copies $\rho^{\otimes n}$ on $(\mathbb{C}^d)^{\otimes n}$, Schur-Weyl duality decomposes the joint Hilbert space as
+\begin{equation}\label{eq:schur-weyl}
+  (\mathbb{C}^d)^{\otimes n} \cong \bigoplus_{\lambda \vdash_d n} \mathcal{Q}_\lambda \otimes \mathcal{P}_\lambda,
+\end{equation}
+where $\lambda = (\lambda_1, \dots, \lambda_d)$ runs over Young diagrams with $n$ boxes and at most $d$ rows, $\mathcal{Q}_\lambda$ carries an irreducible representation of $\mathrm{SU}(d)$, and $\mathcal{P}_\lambda$ carries an irreducible representation of the symmetric group $S_n$~\cite{Har05,Ful96,BJPM26}.
+Because $U^{\otimes n}$ acts only within each $\mathcal{Q}_\lambda$ and copy permutations act only within $\mathcal{P}_\lambda$, the block weights $p_\lambda = \Tr(\Pi_\lambda \rho^{\otimes n})$ depend solely on the eigenvalues $r_1 \ge \dots \ge r_d$ of $\rho$.
+
+\emph{Weak Schur sampling} measures only the Young diagram label $\lambda$, whereas \emph{unitary Schur sampling} implements the Schur basis rotation $U_{\mathrm{Sch}}$ without disturbing the $\mathcal{Q}_\lambda$ register~\cite{BCH06,BJPM26}.
+Keyl and Werner~\cite{KW01} proved that the normalized row lengths $\lambda_i / n$ converge to the eigenvalues $r_i$ as $n \to \infty$, with error probability decaying exponentially in $n$.
+However, at the small system sizes accessible to exact circuit verification and physical simulation ($n = 3$ to $10$), the estimator exhibits a strong finite-$n$ bias toward purer spectra.
+For our benchmark spectrum $(0.6, 0.3, 0.1)$, exact rational evaluation via \texttt{experiments/eigenvalue\_check.py} gives mean normalized row lengths $(0.820, 0.174, 0.006)$ at $n = 3$ and $(0.743, 0.231, 0.027)$ at $n = 6$ (exact: $(0.7425, 0.2305, 0.0270)$), converging to $(0.610, 0.296, 0.094)$ at $n = 120$ and $(0.605, 0.298, 0.097)$ at $n = 240$.
+Our grid experiments at $n \le 10$ therefore validate circuit correctness and physical compilation overhead rather than asymptotic spectrum recovery.
+
+\subsection{Random Pairwise SWAP Tests for Qutrits ($d = 3$)}\label{sec:d3-bound}
+
+Brahmachari, Hulse, Pfister, and Marvian~\cite{BHPM25} for qubits ($d = 2$) and BJPM26~\cite{BJPM26} for general qudits ($d \ge 2$) eliminated the multi-qudit Schur transform in favor of repeated pairwise \emph{SWAP tests}.
+Throughout this work, a SWAP test denotes the two-outcome projective measurement $\{\Pi_+, \Pi_-\}$ on two qudits $a$ and $b$, where $\Pi_\pm = \frac{1}{2}(I \pm \mathrm{SWAP}_{ab})$, rather than a unitary SWAP gate.
+Outcome $0$ ($+$) projects onto the symmetric subspace and outcome $1$ ($-$) projects onto the antisymmetric subspace~\cite{IGP15,BJPM26}.
+Because every SWAP test commutes with $U^{\otimes n}$, it preserves $\lambda$ and the $\mathrm{SU}(d)$ state inside $\mathcal{Q}_\lambda$.
+
+Algorithm~2 of BJPM26 extracts $\lambda$ column by column using Pieri's rule~\cite{Ful96,BJPM26}: starting an antisymmetric block $A$ from one qudit, it repeatedly picks a random candidate $r \in B \setminus A$ from the remaining pool $B$ and measures $\{\Pi^-_{A \cup \{r\}}, I - \Pi^-_{A \cup \{r\}}\}$, stopping when $|A| = k_{\max}$ or after $R(k) = \lceil n(k+1)\ln(4n/\eps) \rceil$ consecutive failed growth attempts (at Algorithm~2 target error $\eps/2$).
+Section~3.1 of our submitted C191A report (authored by Prerit Bucha) and the companion guide \texttt{docs/DERIVATION\_COMPANION.md} reconstruct the specialization of BJPM26 Theorems~1 and~2 and Section~VI.B to qutrits ($d = 3$, $n \ge 3$, $\tilde{d} = \min\{n, d\} = 3$).
+Because qutrit diagrams have at most three rows, columns have height at most $3$ and blocks grow only at sizes $k = 1$ and $k = 2$.
+\begin{enumerate}
+  \item At $k = 1$, the projector identity $M_r = \frac{1}{k+1}\Pi^-_{1..k}(I - \sum_{i=1}^k P_{(i,r)})$ reduces to $M_r = \Pi_-$, so growing from size $1$ to $2$ is a single pairwise SWAP test.
+  \item At $k = 2$, the two qutrits in $A$ are antisymmetric, so $A \cup \{r\}$ lies in either $\lambda_0 = (1,1,1)$ or $\lambda_1 = (2,1)$. In $(2,1)$, a random pair among the three qutrits yields the symmetric outcome with probability $1/k = 1/2$. The Section~VI subroutine randomly permutes the three qutrits, runs up to $L^* = \lceil 2\ln(3/\eta) \rceil$ certification tests, and upon a symmetric outcome moves the symmetric pair to $(2,3)$ and runs recovery tests on the first $k = 2$ qutrits until $L = \lceil (k-1)\ln(3/\eta) \rceil = \lceil \ln(3/\eta) \rceil$ consecutive antisymmetric outcomes or $T = L + \lceil \frac{4}{3}\ln(3/\eta) \rceil$ total recovery tests.
+  \item Summing certification calls across heights and bounding growth waiting times via stochastic dominance by independent geometric variables with Janson's tail bound~\cite{Jan18} yields the Algorithm~2 call cutoff at error $\eps/2$:
+  \begin{equation}\label{eq:m-cutoff}
+    M = \left\lceil 54 n \ln\!\left(\frac{4en}{\eps}\right) \right\rceil.
+  \end{equation}
+  Setting per-call error $\eta = \eps/(2M)$ and charging $L^* + T \le 4\tilde{d}\ln(3/\eta) = 12\ln(3/\eta)$ tests per call gives the qutrit upper bound
+  \begin{equation}\label{eq:nswap-bound}
+    \NSWAP \le 12 M \ln\!\left(\frac{6M}{\eps}\right) = O\!\left(n \ln^2\!\left(\frac{n}{\eps}\right)\right).
+  \end{equation}
+\end{enumerate}
+In \texttt{experiments/bound\_gap.py} (\texttt{results/bound\_gap.md}), the measured test count at $n = 6$, $\eps = 0.1$, and spectrum $(0.6, 0.3, 0.1)$ is $1{,}237.3$, which sits $239.2\times$ below the bound ($295{,}950$), splitting almost evenly into a $14.64\times$ call-cutoff factor and a $16.33\times$ per-call factor.
+Furthermore, at $k = 2$, recovery parameter $r = (k-2)/(k-1) = 0$ means recovery tests only one pair repeatedly, which explains why $80.2\%$ of requested tests in our v1 primary suite repeat a projective measurement on an untouched pair and can be skipped classically by a controller.
+
+\subsection{Summary of v2 and v3 Contributions}\label{sec:contributions}
+
+Work items \texttt{G1.4} (the student's hand derivation) and \texttt{G2.7} (the student-owned report) remain explicitly student-owned.
+Building on the v1 C191A implementation, this manuscript integrates our v2 compilation/verification pipeline and v3 hardened benchmarking suite:
+\begin{enumerate}
+  \item \textbf{Full 16-dimensional exact verification.} \texttt{verification/qutrit\_swap\_test/verify.py} verifies all six templates over $\mathbb{Q}(\sqrt{2}, i)$ on both the $9$-dimensional encoded qutrit subspace and the full $16$-dimensional two-qubit register space, while \texttt{mutation\_test.py} catches a $|11\rangle$-only $\mathrm{CZ}(a_{\mathrm{msb}}, a_{\mathrm{lsb}})$ corruption across every template.
+  \item \textbf{External 17-CNOT comparator trade-off.} We implement and verify the feedforward-free \texttt{cruz\_murta\_bell} comparator ($17$ CNOTs, CNOT depth $9$, total depth $29$, $14$ T gates, $2$ measurements, $2$ resets, $0$ conditioned gates) from linear Fredkin decompositions~\cite{CM24} and quantify its measurement-weighted crossover against our $16$-CNOT \texttt{parity\_mbu\_aligned} template ($42.86\%$ fewer T gates).
+  \item \textbf{Faithful Section~VI virtual frame.} \texttt{src/schur/protocol.py} (\texttt{mode="faithful"}) restores BJPM26 Section~VI random permutations via a classical \texttt{frame} array with zero physical SWAPs, matching physical \texttt{np.transpose} (\texttt{mode="reference"}) to $< 10^{-12}$ on $n = 3, 4$ and eliminating cross-block coherence between $(1,1,1)$ and $(2,1)$ ($< 10^{-14}$ vs.\ $> 0.2$ in \texttt{legacy}).
+  \item \textbf{Symmetry-aware routing soundness.} We formalize the certified transposition state $F_t$ and inductive density-matrix invariance proof with an external reference $R$ in \texttt{docs/SYMMETRY\_ROUTING\_PROOF.md} (explicitly marked as agent-drafted, audited across \texttt{inherit} and \texttt{flash} Hydrogen tiers, and awaiting human verification), backed by property and negative tests in \texttt{tests/test\_symmetry\_soundness.py}.
+  \item \textbf{Controlled v2 ablation and v3 hardened cross-router evaluation.} % [HUMAN REVIEW REQUIRED] v3 contributions summary
+  \textbf{[HUMAN REVIEW REQUIRED]} Across the $4{,}200$-job v2 ablation and the $8{,}460$-row hardened v3 evaluation ($600$ exact faithful traces in Suite~1, $60$ validated-model traces in Suite~2; $0$ errors, $0$ validator failures, $0$ cutoffs), we isolate pure \texttt{relabel}, \texttt{line\_up}, \texttt{moves}, and \texttt{relabel $\times$ line\_up} synergy, demonstrate Path~C transfer of \texttt{FreshSymmetryTracker} into Qiskit \texttt{SabreSwap} (\texttt{trials=8})~\cite{LDX19,Zou24} with 2-CNOT post-pass, instrument per-phase mechanism telemetry ($3{,}360$ rows, exact fresh-pair conservation), establish validated scaling exponents over $n = 4\text{--}32$, and correct the v1 page-8 $\alpha$-crossover error.
+\end{enumerate}
+
+\section{Exact Qutrit SWAP-Test Compilation and 16-Dimensional Verification}\label{sec:templates}
+
+\subsection{Two-Qubit Encoding and $2 \times 3$ Tile Geometry}
+
+Each qutrit is encoded into two nearest-neighbor qubits $(q_{\mathrm{msb}}, q_{\mathrm{lsb}})$ on a 2D square lattice using $|0\rangle \mapsto |00\rangle$, $|1\rangle \mapsto |01\rangle$, and $|2\rangle \mapsto |10\rangle$, leaving $|11\rangle$ unused.
+On a domino grid layout, each qutrit occupies a vertical two-qubit domino in bands separated by columns of $|0\rangle$ ancilla sites, requiring at most $4n$ qubits ($4 \times 3$ for $n = 4$, $4 \times 5$ for $n = 6$, $6 \times 5$ for $n = 8$, and $8 \times 5$ for $n = 10$; see \Cref{sec:evaluation}).
+Under binary encoding, swapping qutrits $a$ and $b$ factors across all $16$ computational states as $\mathrm{SWAP} = \mathrm{SWAP}_{\mathrm{msb}} \cdot \mathrm{SWAP}_{\mathrm{lsb}}$.
+Because a single-qubit pair swap satisfies $\mathrm{SWAP} = (-1)^s$, where $s = p \wedge q \in \{0,1\}$ is the singlet indicator formed from commuting $Z$-parity $p$ and $X$-parity $q$, the two-qutrit antisymmetric projector $\Pi_-$ projects onto $s_{\mathrm{msb}} \oplus s_{\mathrm{lsb}} = 1$.
+
+A destructive Bell-basis SWAP test cannot be used in BJPM26 because Algorithm~2 retains block $A$ after every measurement and Section~VI retests the same qudits inside recovery~\cite{BJPM26}.
+Any valid template must therefore leave the data pair in $\Pi_\pm |\psi\rangle / \|\Pi_\pm |\psi\rangle\|$ (up to a record-dependent global phase $c_r$), with zero leakage into $|11\rangle$ at \texttt{final\_roles} and ancillas reset to $|0\rangle$.
+Because a square grid is bipartite and contains no triangles, placing two data dominoes on the outer columns of a $2 \times 3$ tile with two ancillas in the middle column allows nearest-neighbor parity extraction and avoids SWAP routing inside the tile.
+A hand connectivity argument in \texttt{docs/ENCODING.md} shows that any ancilla-measured template requires at least $4$ CNOTs (all four data qubits and the measured ancilla must form one connected component because $\Pi_+$ entangles $|0,1\rangle$, $|0,2\rangle$, and $|1,2\rangle$ across every cut); closing the gap between $4$ and $16$ CNOTs remains open.
+A one-hot encoding ($3$ qubits per qutrit) via in-place binary conversion requires $24$ CNOTs ($16 + 8$), includes two non-local CNOTs on the tile, and consumes $3n$ data qubits when idle.
+
+\subsection{Six-Template Trade-Off: \texttt{cruz\_murta\_bell} vs.\ \texttt{parity\_mbu\_aligned}}\label{sec:template-tradeoff}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Compiled $2 \times 3$ nearest-neighbor qutrit SWAP-test templates (\texttt{results/v2/template\_comparison.md}). All templates are in-place (\texttt{final\_roles == roles}) and pass exact $\mathbb{Q}(\sqrt{2}, i)$ verification on both the $9$-dimensional encoded subspace and the $16$-dimensional register space. On the $2 \times 3$ tile, \texttt{fredkin\_naive} uses one active ancilla while leaving the sixth site idle.}
+  \label{tab:templates}
+  \setlength{\tabcolsep}{4.5pt}
+  \begin{tabular}{@{}lrrrrrrrrccr@{}}
+    \toprule
+    Template & CNOTs & \begin{tabular}[t]{@{}r@{}}CNOT\\depth\end{tabular} & \begin{tabular}[t]{@{}r@{}}Total\\depth\end{tabular} & \begin{tabular}[t]{@{}r@{}}1Q\\gates\end{tabular} & \begin{tabular}[t]{@{}r@{}}T-\\count\end{tabular} & Meas. & Resets & Cond. & \begin{tabular}[t]{@{}c@{}}Tile\\(anc.)\end{tabular} & \begin{tabular}[t]{@{}c@{}}In-\\place\end{tabular} & \begin{tabular}[t]{@{}r@{}}Outcome\\cbits\end{tabular} \\
+    \midrule
+    \texttt{fredkin\_naive}     & 34 & 30 & 36 & 20 & 14 & 1 & 1 & 0 & $2\times 3$ (2) & yes & 1 \\
+    \texttt{parity\_margolus}   & 17 & 15 & 25 & 26 & 12 & 3 & 3 & 2 & $2\times 3$ (2) & yes & 1 \\
+    \texttt{parity\_mbu}        & 16 & 14 & 26 & 25 &  8 & 5 & 5 & 4 & $2\times 3$ (2) & yes & 1 \\
+    \texttt{parity\_mbu\_aligned}& 16 & 11 & 30 & 25 &  8 & 5 & 5 & 4 & $2\times 3$ (2) & yes & 1 \\
+    \texttt{parity\_square}     & 16 &  9 & 25 & 23 &  8 & 6 & 6 & 7 & $2\times 3$ (2) & yes & 1 \\
+    \texttt{cruz\_murta\_bell}  & 17 &  9 & 29 & 81 & 14 & 2 & 2 & 0 & $2\times 3$ (2) & yes & 2 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\Cref{tab:templates} reports the six verified templates exported in \texttt{artifacts/circuits/*.qasm} via \texttt{src/schur/export\_qasm.py}.
+Our v1 primary template \texttt{parity\_mbu\_aligned} extracts $s_{\mathrm{msb}}$ via a $6$-CNOT parity-controlled Margolus AND into \texttt{anc0}, Bell-frames the LSB pair across \texttt{anc1} ($2$ CNOTs), extracts $s_{\mathrm{lsb}}$ via a $3$-CNOT Margolus AND into \texttt{anc1}, combines $s_{\mathrm{msb}} \oplus s_{\mathrm{lsb}}$ with $1$ CNOT, and uncomputes \texttt{anc1} via measurement-based uncomputation ($2$ CNOTs) plus unframing ($2$ CNOTs).
+Reordering the two halves so that independent CNOT layers overlap lowers CNOT depth from $14$ (\texttt{parity\_mbu}) to $11$ (\texttt{parity\_mbu\_aligned}), at a total depth of $30$ and $8$ T gates ($T$, $T^\dagger$, $R_y(\pm\pi/4)$).
+Packing the data qubits into a $2 \times 2$ square (\texttt{parity\_square}) reaches CNOT depth $9$ with $16$ CNOTs, but adds routing overhead on domino home layouts and increases measurements/resets/conditioned gates to $6$/$6$/$7$.
+
+To establish an external low-measurement comparator without classical feedforward, we build \texttt{cruz\_murta\_bell} by preparing a Bell pair on $(\texttt{anc0}, \texttt{anc1})$, applying two parallel $8$-CNOT linear end-controlled Fredkin decompositions from Cruz and Murta~\cite{CM24} (Zenodo record \texttt{10.5281/zenodo.10047422}) to $(\texttt{b\_msb}, \texttt{a\_msb}, \texttt{anc0})$ and $(\texttt{b\_lsb}, \texttt{a\_lsb}, \texttt{anc1})$, measuring both ancillas in the $X$ basis (with outcome bit $c_0 \oplus c_1$), and resetting them.
+This template uses $17$ CNOTs, CNOT depth $9$, total depth $29$, $14$ T gates, $2$ measurements, $2$ resets, and $0$ conditioned gates.
+
+This pair of circuits defines a clear hardware trade-off.
+\begin{itemize}
+  \item \textbf{CNOT and T-gate regime ($\alpha = 0$).} \texttt{parity\_mbu\_aligned} achieves the lowest CNOT count ($16$ vs.\ $17$) and reduces T-count by $42.9\%$ ($8$ vs.\ $14$ T gates per test).
+  \item \textbf{Measurement- and feedforward-weighted regime ($\alpha \ge 1$).} Under the weighted cost $\mathrm{CNOTs} + \alpha(\mathrm{Meas.} + \mathrm{Resets} + \mathrm{Cond.})$, \texttt{parity\_mbu\_aligned} incurs $14$ mid-circuit control operations per test versus $4$ for \texttt{cruz\_murta\_bell}. Per test, \texttt{cruz\_murta\_bell} breaks even at $\alpha = (17 - 16)/(14 - 4) = 0.10$ and beats every template in \Cref{tab:templates} for all $\alpha \ge 1$ (weighted cost $21$ vs.\ $25$ for \texttt{parity\_margolus} and $30$ for \texttt{parity\_mbu\_aligned} at $\alpha = 1$; see \Cref{fig:v3-pareto} for the resulting system-level weighted-cost and T-count trade-offs).
+\end{itemize}
+
+\subsection{Full 16-Dimensional Exact Verification and $|11\rangle$ Mutation Test}\label{sec:verify-16d}
+
+In v2, \texttt{verification/qutrit\_swap\_test/verify.py} verifies every template as plain data in exact cyclotomic arithmetic over $\mathbb{Q}(\omega)$, $\omega = e^{i\pi/4}$ ($\mathbb{Q}(\sqrt{2}, i)$), without importing \texttt{schur.swap\_test}.
+For every measurement and reset branch, it checks four conditions. (i) On the $9$-dimensional encoded subspace $\{00, 01, 10\}^{\otimes 2}$, the Kraus operator equals $c_r \Pi_\pm$ with $\sum_r |c_r|^2 = 1$ exactly, zero amplitude leaks to $|11\rangle$ at \texttt{final\_roles}, and ancillas return to $|0\rangle$. (ii) In \texttt{check\_full\_register\_semantics}, on the full $16$-dimensional two-qubit register space $\{00, 01, 10, 11\}^{\otimes 2}$, every Kraus operator equals $c_r \Pi_\pm^{(4)}$ (the $4$-level swap projector). (iii) A \texttt{float64} simulation using \texttt{schur.gates.GATES} matches every exact encoded Kraus matrix to $10^{-9}$. (iv) Every layer is vertex-disjoint and every CNOT acts on grid neighbors.
+
+Verifying the full $16$-dimensional space matters because a circuit could satisfy the $9$-dimensional encoded specification while acting arbitrarily on $|11\rangle$.
+In \texttt{verification/qutrit\_swap\_test/mutation\_test.py}, the \texttt{corrupt\_11\_subspace} mutation appends $\mathrm{CZ}(a_{\mathrm{msb}}, a_{\mathrm{lsb}})$ at the end of each template, leaving the $9$-dimensional qutrit subspace untouched while flipping the phase of $|11\rangle$.
+\texttt{verify.py} rejects this $|11\rangle$-only corruption on all $6$ templates (printing \texttt{full-register: ... Kraus operator is not c * Pi\_plus}), catches all applicable gate, locality, reset, uncomputation, and feedforward mutations, and passes on the unmutated templates (\texttt{ALL PASS}, \texttt{MUTATION TEST PASSED}).
+
+\section{Faithful Section VI Permutations via Classical Virtual Frame}\label{sec:faithful}
+
+In v1 (\texttt{mode="legacy"}), \texttt{schur\_sim.py} and \texttt{src/schur/protocol.py} omitted the random permutations specified in Section~VI of BJPM26~\cite{BJPM26}, namely the initial twirl over all $n$ qutrits, the permutation of the $k+1$ qutrits before certification, and the permutation of the $k$ qutrits after recovery.
+While \texttt{mode="legacy"} matched the exact Schur-Weyl Young-diagram distribution on tested diagonal and Haar-rotated product states, it is not identical to the paper's quantum channel on arbitrary inputs~\cite{BJPM26}.
+
+In v2, \texttt{src/schur/protocol.py} adds \texttt{mode="faithful"} and \texttt{mode="reference"}.
+In \texttt{mode="faithful"}, \texttt{Engine} maintains a classical permutation array \texttt{self.frame} mapping logical slots to physical qutrits; each Section~VI permutation updates \texttt{self.frame} in software with zero physical SWAP gates, and every emitted \texttt{SwapTest} event addresses physical qutrits $(\texttt{frame}[i], \texttt{frame}[j])$.
+In \texttt{mode="reference"}, the backend physically permutes the tensor axes of the state via \texttt{np.transpose}.
+
+Three verification suites in \texttt{tests/test\_protocol\_faithful.py} establish exact equivalence.
+\begin{enumerate}
+  \item \textbf{State-vector match on $n = 3, 4$.} Across $50$ seeds each on basis and Haar-random $U^{\otimes n}$-rotated states, \texttt{mode="faithful"} and \texttt{mode="reference"} return identical Young diagrams, identical call counts, identical SWAP-test outcome sequences, and final state vectors satisfying $\|\psi_{\mathrm{ref}} - \mathrm{transpose}(\psi_{\mathrm{faithful}}, \texttt{frame})\| < 10^{-12}$.
+  \item \textbf{Coherence removal across $(1,1,1)$ and $(2,1)$.} Starting from the state $\frac{1}{\sqrt{2}}(|01\rangle - |10\rangle) \otimes |2\rangle$ and averaging over all permutations of a $k = 2$ call, both \texttt{faithful} and \texttt{reference} suppress the cross-block coherence norm $\|P_{(1,1,1)} \bar{\rho} P_{(2,1)}\|$ below $10^{-14}$ (and agree with each other to $< 10^{-14}$), whereas \texttt{mode="legacy"} leaves coherence $> 0.2$.
+  \item \textbf{Entangled external reference.} On a Bell-entangled state and $10$ random pure states of shape $(3,3,3,2)$ coupled to an external reference qubit ($5$ seeds each), \texttt{faithful} reproduces \texttt{reference} outcomes and joint state vectors to $< 10^{-12}$.
+\end{enumerate}
+
+\section{Symmetry-Aware Grid Routing and Soundness Proof}\label{sec:routing}
+
+Our online routing architecture wraps a grid router through a causal event interface (\texttt{src/schur/router.py}) with zero lookahead.
+\begin{itemize}
+  \item \texttt{SkipDetermined} (\texttt{router\_skip.py}) tracks the last SWAP test on each qutrit and returns the cached outcome whenever a projective test repeats on an untouched pair.
+  \item \texttt{LeaveInPlace} (\texttt{router\_dynamic.py}), adapting in-place placement and empty-site moves from Childs, Schoute, and Unsal~\cite{CSU19}, removes home-layout restoration after each test, moves tokens onto empty $|0\rangle$ sites with $2$-CNOT moves ($\mathrm{CX}(a,b)\mathrm{CX}(b,a)$), penalizes $k = 2$ gathers that leave the three active qutrits out of line using \texttt{LINE\_WEIGHT = 2} (which gained $4.27\%$ on the $207$ non-primary v1 sweep schedules), and optionally performs zero-gate symmetry relabeling (\texttt{relabel=True}).
+  \item \texttt{Teleported} (\texttt{router\_teleport.py}) replaces any corridor of $\ell \ge 2$ free-site moves with measurement-based entanglement swapping using $\ell$ CNOTs in $2$ CNOT layers (verified for $1$ to $12$ free sites in \texttt{verification/teleport/verify.py}).
+  \item \texttt{Parallelized} (\texttt{router\_parallel.py}) schedules disjoint macros as soon as their sites are free and causal outcome floors allow.
+\end{itemize}
+
+\subsection{Certified Symmetry Tracking and Inductive Soundness}\label{sec:soundness}
+
+\begin{quote}
+\emph{Status notice.} The formal proof in \texttt{docs/SYMMETRY\_ROUTING\_PROOF.md} summarized here was agent-drafted, audited across \texttt{inherit} and \texttt{flash} Hydrogen tiers, and awaits human verification prior to final publication.
+\end{quote}
+
+Consider $n$ data qutrits $Q = \{0, \dots, n-1\}$ on $\Hil_Q = (\mathbb{C}^3)^{\otimes n}$ entangled with an arbitrary external reference system $R$ on $\Hil_R$, with joint state $\rho_t$ at step $t$.
+At initialization ($t = 0$), the router holds $F_0 = \emptyset$ certified pairs.
+Three state transitions update $F_t \subseteq \binom{Q}{2}$.
+\begin{enumerate}
+  \item \textbf{Projective SWAP test on $(i, j)$.} $F_{t+1} = \{p \in F_t : p \cap \{i, j\} = \emptyset\} \cup \{\{i, j\}\}$. Overlapping pairs are invalidated because $(i,b)$ and $(i,j)$ do not commute in $S_n$; disjoint pairs commute with $\Pi_m^{(i,j)}$ and remain valid.
+  \item \textbf{Arbitrary channel $\mathcal{E}_S$ on registers $S \subseteq Q$.} $F_{t+1} = \{p \in F_t : p \cap S = \emptyset\}$.
+  \item \textbf{Classical relabeling of $\{a, b\} \in F_t$.} $F_{t+1} = F_t$, swapping the software label assignment with zero physical gates.
+\end{enumerate}
+By induction on $t$, all pairs in $F_t$ are pairwise disjoint, so the generated symmetry subgroup is abelian, $\langle G_t \rangle \cong (\mathbb{Z}/2\mathbb{Z})^{|F_t|}$.
+
+% [HUMAN REVIEW REQUIRED] Theorem 1 soundness claim awaits human verification.
+\begin{theorem}[Symmetry-relabeling soundness, \texttt{docs/SYMMETRY\_ROUTING\_PROOF.md}]\label{thm:relabel}
+\textbf{[HUMAN REVIEW REQUIRED]} At every step $t \ge 0$ and for every $\{i, j\} \in F_t$, the joint state $\rho_t$ on $\Hil_Q \otimes \Hil_R$ satisfies $(P_{(i,j)} \otimes I_R)\rho_t(P_{(i,j)} \otimes I_R) = \rho_t$, where $P_{(i,j)}$ is the unitary transposition operator on $\Hil_Q$. Consequently, updating the classical frame by $\sigma_{t+1} = \sigma_t \circ (i, j)$ leaves $\rho_t$, the reduced reference state $\Tr_Q(\rho_t)$, and all future measurement probabilities and post-measurement states invariant.
+\end{theorem}
+
+The proof proceeds by induction: projective collapse guarantees $(P_{(i,j)} \otimes I_R)\rho_{t+1}(P_{(i,j)} \otimes I_R) = \rho_{t+1}$ for the newly tested pair while preserving conjugation invariance for disjoint pairs in $F_t$; Kraus operators supported on $S$ commute with $P_{(a,b)} \otimes I_R$ for $p \cap S = \emptyset$; and frame composition $\sigma_{t+1} = \sigma_t \circ (i, j)$ conjugates the logical state by $P_{(i,j)} \otimes I_R$, which equals $\rho_t$ by the induction hypothesis.
+In \texttt{tests/test\_symmetry\_soundness.py}, randomized mixed entangled density matrices with external reference $R$ on $n = 3, 4$ confirm joint density-matrix invariance to $< 10^{-14}$ under certified relabels, exact agreement between \texttt{LeaveInPlace.fresh} and the formal state machine $F_t$, validator rejection of stale relabels, and $> 0.1$ state norm error when relabeling uncertified or invalidated pairs after overlapping SWAP tests or single-qutrit channels.
+
+\section{Experimental Evaluation}\label{sec:evaluation}
+
+\subsection{Cost Model, Baselines, and Benchmark Suites}\label{sec:setup}
+
+Our primary metrics are total nearest-neighbor CNOT count and CNOT depth (number of time steps containing at least one CNOT) on a 2D square lattice of at most $4n$ qubits ($4\times 3$ for $n=4$, $4\times 5$ for $n=6$, $6\times 5$ for $n=8$, and $8\times 5$ for $n=10$).
+Secondary metrics are total depth (time steps containing any gate, measurement, or reset), T-count, measurements, resets, conditioned gates, and the weighted cost $\mathrm{CNOTs} + \alpha(\mathrm{Meas.} + \mathrm{Resets} + \mathrm{Cond.})$ for $\alpha \in \{0, 1, 5, 10\}$.
+
+In v2 (\texttt{experiments/benchmark\_v2.py}), we generate $600$ faithful-mode traces (\texttt{mode="faithful"}) across $20$ independent $(spectrum, \eps, n)$ slices, with $30$ traces per $n \in \{4, 6, 8, 10\}$ for \texttt{mixed} $(0.6, 0.3, 0.1)$ at $\eps = 0.1$ and $\eps = 0.01$, and for \texttt{uniform} $(1/3, 1/3, 1/3)$, \texttt{near\_pure} $(0.98, 0.01, 0.01)$, and \texttt{pure} $(1.0, 0.0, 0.0)$ at $\eps = 0.1$.
+Every $(spectrum, \eps, n)$ slice is reported separately without pooling across $n$.
+We evaluate seven variants ($4{,}200$ total jobs), all wrapped with \texttt{SkipDetermined} so every variant executes the exact same $N(n)$ non-redundant SWAP tests per trace.
+\begin{itemize}
+  \item \textbf{\texttt{ls\_online\_cm}.} Causal online adapter calling Qiskit's \texttt{SabreSwap(cm, heuristic="decay", seed=0)}~\cite{LDX19,Zou24} one \texttt{cruz\_murta\_bell} unitary block at a time with zero lookahead, maintaining the virtual-to-physical mapping across tests.
+  \item \textbf{\texttt{ours\_cm\_norelabel} and \texttt{ours\_cm\_relabel}.} \texttt{LeaveInPlace} using \texttt{cruz\_murta\_bell} with $2$-CNOT moves and $k=2$ line-up, without and with symmetry relabeling.
+  \item \textbf{\texttt{ours\_mbu\_norelabel}, \texttt{ours\_mbu\_relabel}, and \texttt{ours\_mbu\_teleport}.} \texttt{LeaveInPlace} using \texttt{parity\_mbu\_aligned}, adding symmetry relabeling and corridor teleportation.
+  \item \textbf{\texttt{ls\_offline\_cm} (diagnostic only).} Non-causal full-trace \texttt{SabreSwap} oracle compiled in one pass over the entire test sequence, isolated strictly from online comparisons because it observes future tests unavailable to an adaptive online quantum protocol.
+\end{itemize}
+
+\subsection{Online LightSABRE Factorial Ablation on Faithful Traces}\label{sec:v2-ablation}
+
+All $4{,}200$ jobs in \texttt{results/v2/ablation\_summary.md} completed with $0$ router exceptions, $0$ validator failures, and $0$ protocol cutoffs (wall-clock runtime $2{,}590.83$\,s).
+\Cref{tab:v2-means} gives the per-slice mean total CNOTs and routing overhead per executed test $r(n) = R(n)/N(n)$ across all $20$ slices, and \Cref{tab:v2-paired} reports the paired trace-by-trace bootstrap differences $\Delta_i = C_{\mathrm{ls\_online\_cm}, i} - C_{\mathrm{ours}, i}$ ($10{,}000$ resamples, RNG seed $12345$) and offline diagnostic contrasts.
+The hardened v3 evaluation and figures are presented in \Cref{sec:v3-evaluation} (\Cref{fig:v3-factorial,fig:v3-scaling,fig:v3-telemetry,fig:v3-pareto}).
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{Faithful v2 factorial ablation (\texttt{results/v2/ablation\_summary.md}). Each cell gives mean total CNOTs and routing CNOTs per executed test $r(n) = R(n)/N(n)$ across all $20$ $(spectrum, \eps, n)$ slices ($30$ traces per slice, $0$ failures, $0$ cutoffs). Column abbreviations \texttt{norel}, \texttt{rel}, and \texttt{tel} denote \texttt{norelabel}, \texttt{relabel}, and \texttt{teleport}. The non-causal offline oracle diagnostic \texttt{ls\_offline\_cm}* is separated on the right.}
+  \label{tab:v2-means}
+  \setlength{\tabcolsep}{3.2pt}
+  \begin{tabular}{@{}lrrrrrrrr|r@{}}
+    \toprule
+    \multicolumn{1}{@{}l}{Slice} & \multicolumn{1}{r}{$n$} & \multicolumn{1}{r}{$N(n)$} &
+    \multicolumn{1}{r}{\texttt{ls\_online\_cm}} & \multicolumn{1}{r}{\texttt{ours\_cm\_norel}} & \multicolumn{1}{r}{\texttt{ours\_cm\_rel}} &
+    \multicolumn{1}{r}{\texttt{ours\_mbu\_norel}} & \multicolumn{1}{r}{\texttt{ours\_mbu\_rel}} & \multicolumn{1}{r|}{\texttt{ours\_mbu\_tel}} &
+    \multicolumn{1}{r@{}}{\texttt{ls\_offline\_cm}*} \\
+    \midrule
+    \texttt{mixed}, $0.1$     &  4 & 120.3 &  3,031.2 (8.20) &  3,074.2 (8.55) &  2,816.8 (6.41) &  2,937.6 (8.42) &  2,657.7 (6.09) &  2,470.6 (4.54) &  2,912.6 (7.21) \\
+                              &  6 & 244.9 &  6,495.1 (9.53) &  6,503.3 (9.56) &  5,679.7 (6.20) &  6,256.9 (9.55) &  5,288.4 (5.60) &  5,026.2 (4.53) &  6,099.8 (7.91) \\
+                              &  8 & 377.2 & 10,483.1 (10.79)& 10,430.9 (10.65)&  9,225.9 (7.46) & 10,300.9 (11.31)&  8,603.9 (6.81) &  8,228.7 (5.82) &  9,673.7 (8.65) \\
+                              & 10 & 508.9 & 14,243.4 (10.99)& 14,476.0 (11.45)& 12,830.2 (8.21) & 14,503.5 (12.50)& 11,996.8 (7.57) & 11,541.3 (6.68) & 13,227.1 (8.99) \\
+    \midrule
+    \texttt{mixed}, $0.01$    &  4 & 174.4 &  4,339.2 (7.88) &  4,425.9 (8.38) &  4,080.3 (6.40) &  4,319.5 (8.77) &  3,844.5 (6.04) &  3,572.6 (4.49) &  4,229.3 (7.25) \\
+                              &  6 & 347.9 &  9,204.7 (9.46) &  9,317.7 (9.79) &  8,175.4 (6.50) &  9,040.3 (9.99) &  7,643.9 (5.97) &  7,271.5 (4.90) &  8,664.4 (7.91) \\
+                              &  8 & 559.5 & 15,182.1 (10.14)& 15,360.0 (10.45)& 13,649.3 (7.40) & 15,300.4 (11.35)& 12,607.3 (6.53) & 12,063.8 (5.56) & 14,339.2 (8.63) \\
+                              & 10 & 723.8 & 19,982.0 (10.61)& 20,443.8 (11.25)& 18,170.4 (8.11) & 20,221.3 (11.94)& 16,902.9 (7.35) & 16,239.5 (6.44) & 18,792.4 (8.96) \\
+    \midrule
+    \texttt{uniform}, $0.1$   &  4 & 129.3 &  3,260.4 (8.21) &  3,266.7 (8.26) &  3,017.8 (6.33) &  3,193.3 (8.69) &  2,845.3 (6.00) &  2,641.4 (4.42) &  3,154.4 (7.39) \\
+                              &  6 & 251.8 &  6,713.9 (9.66) &  6,632.0 (9.34) &  5,815.1 (6.09) &  6,484.0 (9.75) &  5,426.8 (5.55) &  5,176.1 (4.56) &  6,285.5 (7.96) \\
+                              &  8 & 375.1 & 10,200.3 (10.19)& 10,082.1 (9.88) &  8,991.6 (6.97) & 10,054.0 (10.80)&  8,376.6 (6.33) &  8,019.7 (5.38) &  9,461.1 (8.22) \\
+                              & 10 & 493.4 & 13,666.3 (10.70)& 13,690.8 (10.75)& 12,224.8 (7.78) & 13,823.0 (12.01)& 11,407.5 (7.12) & 10,916.8 (6.12) & 12,674.6 (8.69) \\
+    \midrule
+    \texttt{near\_pure}, $0.1$&  4 &  31.7 &    800.6 (8.26) &    825.4 (9.04) &    812.4 (8.63) &    783.1 (8.70) &    715.5 (6.57) &    671.5 (5.18) &    698.3 (5.03) \\
+                              &  6 &  86.4 &  2,380.9 (10.57)&  2,302.9 (9.66) &  2,143.1 (7.81) &  2,172.1 (9.15) &  1,973.6 (6.85) &  1,888.8 (5.87) &  2,090.8 (7.21) \\
+                              &  8 & 153.0 &  4,355.5 (11.47)&  4,403.1 (11.78)&  4,086.8 (9.72) &  4,197.9 (11.44)&  3,724.4 (8.35) &  3,566.9 (7.32) &  3,911.2 (8.57) \\
+                              & 10 & 235.9 &  6,920.8 (12.33)&  7,222.5 (13.61)&  6,592.5 (10.94)&  6,941.6 (13.42)&  6,077.6 (9.76) &  5,856.6 (8.82) &  6,283.7 (9.63) \\
+    \midrule
+    \texttt{pure}, $0.1$      &  4 &  26.9 &    677.6 (8.16) &    700.8 (9.02) &    705.7 (9.20) &    662.6 (8.60) &    613.1 (6.76) &    578.0 (5.46) &    575.7 (4.37) \\
+                              &  6 &  52.2 &  1,446.5 (10.73)&  1,415.0 (10.12)&  1,366.2 (9.19) &  1,281.7 (8.57) &  1,244.6 (7.86) &  1,194.4 (6.90) &  1,229.0 (6.56) \\
+                              &  8 &  78.6 &  2,298.8 (12.23)&  2,359.0 (13.00)&  2,279.8 (11.99)&  2,159.6 (11.46)&  2,041.2 (9.96) &  1,964.8 (8.99) &  1,976.3 (8.13) \\
+                              & 10 & 106.8 &  3,324.0 (14.11)&  3,477.3 (15.55)&  3,334.5 (14.21)&  3,197.2 (13.93)&  3,053.1 (12.58)&  2,945.2 (11.57)&  2,825.2 (9.44) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{Paired CNOT savings $\Delta = C_{\mathrm{ls\_online\_cm}} - C_{\mathrm{ours}}$ ($95\%$ percentile bootstrap CI over $10{,}000$ resamples, seed $12345$, $30$ pairs per slice) and non-causal offline oracle contrast $\Delta_{\mathrm{off}} = C_{\mathrm{ls\_offline\_cm}} - C_{\mathrm{ours\_cm\_relabel}}$. Positive values favor our router.}
+  \label{tab:v2-paired}
+  \setlength{\tabcolsep}{3.0pt}
+  \begin{tabular}{@{}lr|rrrr|rrr|rr@{}}
+    \toprule
+    & & \multicolumn{4}{c|}{\texttt{ours\_cm\_relabel} vs.\ \texttt{ls\_online\_cm}} &
+    \multicolumn{3}{c|}{\texttt{ours\_mbu\_relabel} vs.\ \texttt{ls\_online\_cm}} &
+    \multicolumn{2}{c@{}}{\texttt{ls\_offline\_cm} $-$ \texttt{ours\_cm\_relabel}} \\
+    Slice & $n$ & Mean $\Delta$ & 95\% CI & Rel. & Win & Mean $\Delta$ & 95\% CI & Rel. (Win) & Mean $\Delta_{\mathrm{off}}$ & 95\% CI (Win) \\
+    \midrule
+    \texttt{mixed}, $0.1$     &  4 &   214.4 & [93.4, 318.3]      & $-7.1\%$  &  73.3\% &   373.5 & [279.3, 464.1]     & $-12.3\%$ (96.7\%)  &   95.8 & [1.1, 179.0] (60.0\%) \\
+                              &  6 &   815.4 & [627.1, 1,003.5]   & $-12.6\%$ &  93.3\% & 1,206.7 & [965.4, 1,439.7]   & $-18.6\%$ (100.0\%) &  420.1 & [265.9, 582.8] (70.0\%) \\
+                              &  8 & 1,257.2 & [1,004.1, 1,501.9] & $-12.0\%$ & 100.0\% & 1,879.2 & [1,585.5, 2,153.9] & $-17.9\%$ (100.0\%) &  447.8 & [269.4, 621.9] (80.0\%) \\
+                              & 10 & 1,413.2 & [1,164.9, 1,651.6] & $-9.9\%$  &  93.3\% & 2,246.6 & [1,891.0, 2,566.7] & $-15.8\%$ (100.0\%) &  396.9 & [193.1, 596.3] (76.7\%) \\
+    \midrule
+    \texttt{mixed}, $0.01$    &  4 &   258.9 & [119.4, 389.1]     & $-6.0\%$  &  73.3\% &   494.7 & [364.0, 627.8]     & $-11.4\%$ (100.0\%) &  149.0 & [9.3, 275.7] (63.3\%) \\
+                              &  6 & 1,029.4 & [827.7, 1,226.6]   & $-11.2\%$ & 100.0\% & 1,560.8 & [1,100.0, 1,940.7] & $-17.0\%$ (96.7\%)  &  489.1 & [323.5, 650.8] (76.7\%) \\
+                              &  8 & 1,532.8 & [1,234.2, 1,828.1] & $-10.1\%$ &  93.3\% & 2,574.8 & [2,225.7, 2,883.6] & $-17.0\%$ (100.0\%) &  689.9 & [479.0, 901.3] (86.7\%) \\
+                              & 10 & 1,811.6 & [1,383.9, 2,201.0] & $-9.1\%$  &  90.0\% & 3,079.2 & [2,538.8, 3,555.6] & $-15.4\%$ (93.3\%)  &  622.0 & [292.5, 926.1] (86.7\%) \\
+    \midrule
+    \texttt{uniform}, $0.1$   &  4 &   242.6 & [127.5, 340.3]     & $-7.4\%$  &  86.7\% &   415.1 & [317.4, 510.3]     & $-12.7\%$ (96.7\%)  &  136.6 & [53.9, 203.3] (83.3\%) \\
+                              &  6 &   898.8 & [703.9, 1,103.0]   & $-13.4\%$ &  96.7\% & 1,287.1 & [988.0, 1,550.9]   & $-19.2\%$ (96.7\%)  &  470.4 & [306.8, 644.0] (80.0\%) \\
+                              &  8 & 1,208.7 & [964.0, 1,459.7]   & $-11.8\%$ & 100.0\% & 1,823.7 & [1,515.7, 2,113.6] & $-17.9\%$ (100.0\%) &  469.5 & [293.4, 644.6] (86.7\%) \\
+                              & 10 & 1,441.4 & [1,233.0, 1,642.6] & $-10.5\%$ & 100.0\% & 2,258.8 & [1,902.0, 2,591.6] & $-16.5\%$ (96.7\%)  &  449.7 & [277.8, 619.1] (73.3\%) \\
+    \midrule
+    \texttt{near\_pure}, $0.1$&  4 &  $-11.8$ & [$-45.7$, 31.0]    & $+1.5\%$  &  43.3\% &    85.1 & [52.2, 136.2]      & $-10.6\%$ (96.7\%)  &$-114.1$& [$-142.7$, $-78.1$] (3.3\%) \\
+                              &  6 &   237.9 & [107.5, 396.2]     & $-10.0\%$ &  93.3\% &   407.3 & [237.7, 621.9]     & $-17.1\%$ (100.0\%) & $-52.2$& [$-132.7$, 44.2] (16.7\%) \\
+                              &  8 &   268.7 & [97.7, 458.6]      & $-6.2\%$  &  60.0\% &   631.1 & [378.8, 914.3]     & $-14.5\%$ (100.0\%) &$-175.6$& [$-271.6$, $-63.2$] (16.7\%) \\
+                              & 10 &   328.2 & [98.1, 592.3]      & $-4.7\%$  &  56.7\% &   843.2 & [489.9, 1,232.7]   & $-12.2\%$ (90.0\%)  &$-308.9$& [$-462.3$, $-140.1$] (20.0\%) \\
+    \midrule
+    \texttt{pure}, $0.1$      &  4 &  $-28.2$ & [$-50.7$, $-5.9$]  & $+4.2\%$  &  40.0\% &    64.5 & [49.9, 80.3]       & $-9.5\%$ (96.7\%)   &$-130.1$& [$-150.2$, $-109.8$] (0.0\%) \\
+                              &  6 &    80.3 & [55.4, 106.5]      & $-5.6\%$  &  93.3\% &   201.9 & [177.3, 227.5]     & $-14.0\%$ (100.0\%) &$-137.2$& [$-164.3$, $-105.5$] (3.3\%) \\
+                              &  8 &    18.9 & [$-26.2$, 64.6]    & $-0.8\%$  &  50.0\% &   257.5 & [208.4, 305.6]     & $-11.2\%$ (96.7\%)  &$-303.6$& [$-333.6$, $-273.7$] (0.0\%) \\
+                              & 10 &  $-10.5$ & [$-64.9$, 45.8]    & $+0.3\%$  &  40.0\% &   270.8 & [210.4, 330.7]     & $-8.1\%$ (90.0\%)   &$-509.3$& [$-556.4$, $-462.8$] (0.0\%) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{fig1_factorial_and_transfer.png}
+  \caption{\textbf{A.} Suite~1 pure factorial and interaction effects on routing CNOTs ($N = 600$ faithful traces; MBU on \texttt{mixed}, $\eps = 0.1$, $N = 120$; $95\%$ paired bootstrap CIs, $10{,}000$ resamples, seed $12345$). Negative interaction indicates synergy (\texttt{line\_up} amplifies \texttt{relabel}). \textbf{B.} Cross-router transfer of \texttt{FreshSymmetryTracker} from \texttt{LeaveInPlace} (\texttt{3cx}) to \texttt{LightSabreOnlineRelabel} (\texttt{3cx}, \texttt{2cx}, \texttt{02cx}) across spectra at $\eps = 0.1$ ($N = 120$/spectrum).}
+  \label{fig:v3-factorial}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{fig2_scaling_n4_to_n32.png}
+  \caption{Log-log scaling of routing and total CNOTs from $n = 4$ to $n = 32$ at $\eps = 0.1$ for \texttt{mixed} (top) and \texttt{pure} (bottom). Dashed vertical line separates exact faithful traces ($n = 4\text{--}10$, $N = 30$/$n$) from the validated faithful trace model ($n = 12, 16$ at $N = 10$/$n$; $n = 24, 32$ at $N = 5$/$n$). Legend values $b$ are OLS log-log exponents over $n = 4\text{--}32$ (\texttt{results/v3/summary\_v3.md}).}
+  \label{fig:v3-scaling}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{fig3_mechanism_telemetry.png}
+  \caption{Suite~1 mechanism telemetry ($\eps = 0.1$, $N = 120$/spectrum; \texttt{results/v3/telemetry\_v3.csv}). \textbf{A.} Relabel opportunities and accepted relabels per SWAP test. \textbf{B.} Immediate CNOTs saved per test split by protocol phase (\texttt{grow\_k1}, \texttt{certify}, \texttt{recover}) for \texttt{ours\_cm\_11\_m1} and \texttt{ls\_online\_cm\_relabel}. \textbf{C.} Mean active fresh pairs $|F_t|$ and mean lifetime in unrelated tests.}
+  \label{fig:v3-telemetry}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\linewidth]{fig4_pareto_alpha_and_tcount.png}
+  \caption{\textbf{A.} System-level weighted cost $\mathrm{CNOTs} + \alpha(\mathrm{Meas.} + \mathrm{Resets} + \mathrm{Cond.})$ on Suite~1 \texttt{mixed}, $\eps = 0.1$ ($N = 120$, \texttt{3cx} total) across $\alpha \in [0, 10]$, with inset over $\alpha \in [0, 0.85]$ marking the CM$\times$MBU ($\alpha_{\mathrm{cross}} = 0.1603$) and LS$\times$MBU ($\alpha_{\mathrm{cross}} = 0.4498$) crossovers. \textbf{B.} Mean T-count per run by $n$ (\texttt{mixed}, $\eps = 0.1$, $N = 30$/$n$): \texttt{parity\_mbu\_aligned} ($8$ T/test) reduces T-count by $42.86\%$ relative to \texttt{cruz\_murta\_bell} ($14$ T/test).}
+  \label{fig:v3-pareto}
+\end{figure}
+
+Three findings emerge from the factorial ablation.
+\begin{enumerate}
+  \item \textbf{Symmetry relabeling drives the causal routing advantage.} Without relabeling, \texttt{ours\_cm\_norelabel} is indistinguishable from or slightly worse than \texttt{ls\_online\_cm} ($+1.6\%$ at $n = 10$, \texttt{mixed}, $\eps = 0.1$). Enabling \texttt{relabel=True} cuts routing CNOTs per test $r(n)$ at $n = 10$ from $10.99$ (\texttt{ls\_online\_cm}) to $8.21$ (\texttt{ours\_cm\_relabel}), delivering total CNOT savings of $7.1\%$ ($n = 4$), $12.6\%$ ($n = 6$), $12.0\%$ ($n = 8$), and $9.9\%$ ($n = 10$, mean delta $1{,}413.2$, $95\%$ CI $[1{,}164.9, 1{,}651.6]$, $93.3\%$ win rate) on \texttt{mixed}, $\eps = 0.1$. On \texttt{mixed}, $\eps = 0.01$, \texttt{ours\_cm\_relabel} saves $6.0\%$ to $11.2\%$ across $n = 4$ to $10$, and \texttt{ours\_mbu\_relabel} saves $11.4\%$ to $17.0\%$ ($93.3\%$ to $100.0\%$ win rate). On \texttt{uniform}, $\eps = 0.1$, \texttt{ours\_cm\_relabel} saves $7.4\%$ to $13.4\%$ ($100.0\%$ win rate at $n = 8, 10$), and \texttt{ours\_mbu\_relabel} saves $12.7\%$ to $19.2\%$. Moreover, \texttt{ours\_cm\_relabel} outperforms even the non-causal \texttt{ls\_offline\_cm} diagnostic across every $n \in \{4, 6, 8, 10\}$ on \texttt{mixed} ($\eps = 0.1$ and $0.01$) and \texttt{uniform} ($\eps = 0.1$), saving $+396.9$ CNOTs at $n = 10$, \texttt{mixed}, $\eps = 0.1$ ($95\%$ CI $[193.1, 596.3]$, $76.7\%$ win rate).
+  \item \textbf{Honest disclosure of \texttt{pure} and \texttt{near\_pure} boundary behavior.} % [HUMAN REVIEW REQUIRED] Pure-input k=1 measurement replaces legacy tie claim
+  \textbf{[HUMAN REVIEW REQUIRED]} On the \texttt{pure} $(1,0,0)$ boundary across $n = 4\text{--}10$ ($N = 120$), every pairwise test returns the symmetric outcome so $k = 2$ line-up never activates, yet $k = 1$ anchor-hopping relabeling produces strictly positive routing savings in the hardened v3 ablation (\texttt{ours\_cm\_00\_m1 $-$ ours\_cm\_10\_m1} $= +66.47$ CNOTs, $95\%$ CI $[+46.73, +86.56]$, $+7.70\%$, $100.0\%$ from $k = 1$, mean $|F_t| = 0.9802$, mean lifetime $0.0000$; \Cref{sec:v3-evaluation}). Against the earlier v2 single-seed LightSABRE baseline (\texttt{ls\_online\_cm}), \texttt{ours\_cm\_relabel} differed by $+4.2\%$ at $n = 4$, $-5.6\%$ at $n = 6$, $-0.8\%$ at $n = 8$, and $+0.3\%$ at $n = 10$ ($95\%$ CI $[-64.9, 45.8]$). Against hardened v3 LightSABRE (\texttt{trials=8} and \texttt{2cx} post-pass), \texttt{ls\_online\_cm\_t8\_best3} beats \texttt{ours\_cm\_11\_m1} on Suite~1 \texttt{pure} (\texttt{3cx} $-60.05$, \texttt{2cx} $-107.29$) while \texttt{ls\_online\_cm\_t8\_s0 $-$ ls\_online\_cm\_relabel} spans $0$ ($+12.75$ $[-8.20, +33.70]$). On \texttt{near\_pure}, \texttt{ours\_cm\_relabel} differs by $+1.5\%$ at $n = 4$ and saves $4.7\%$ to $10.0\%$ at $n = 6$ to $10$. In contrast, \texttt{ours\_mbu\_relabel} and \texttt{ours\_mbu\_teleport} win across every \texttt{pure} and \texttt{near\_pure} slice at $\alpha = 0$ ($-8.1\%$ and $-11.4\%$ at $n = 10$ on \texttt{pure}) because of the $16$-CNOT template and corridor teleportation. On \texttt{pure} and \texttt{near\_pure}, the non-causal \texttt{ls\_offline\_cm} oracle beats \texttt{ours\_cm\_relabel} because full-trace lookahead optimizes global SWAP trajectories when $k = 2$ locality is absent.
+  \item \textbf{Weighted cost and T-gate trade-off.} On \texttt{mixed}, $\eps = 0.1$, $n = 10$ in the v2 ablation, \texttt{ours\_mbu\_teleport} has the lowest $\alpha = 0$ CNOT count ($11{,}541.3$, $-19.0\%$ vs.\ \texttt{ls\_online\_cm}), \texttt{ours\_mbu\_relabel} passes \texttt{ours\_mbu\_teleport} at $\alpha = 0.335$, and \texttt{ours\_cm\_relabel} passes \texttt{ours\_mbu\_relabel} at $\alpha = 0.164$ (and \texttt{ours\_mbu\_teleport} at $\alpha = 0.200$), becoming the cheapest variant for $\alpha \ge 0.200$ ($14{,}865.8$ vs.\ $19{,}121.4$ for \texttt{ours\_mbu\_relabel} and $20{,}026.4$ for \texttt{ours\_mbu\_teleport} at $\alpha = 1$). Pooled Suite~1 v3 weighted-cost crossovers are shown in \Cref{fig:v3-pareto} and \Cref{sec:v3-evaluation}. On T-count (\texttt{results/v2/t\_count.md}), \texttt{ours\_mbu\_relabel} uses $42.9\%$ fewer T gates than \texttt{ours\_cm\_relabel} across $n \in \{4, 6, 8, 10\}$ on \texttt{mixed}, $\eps = 0.1$, dropping from $1{,}684.2$ to $962.4$ at $n=4$, $3{,}428.1$ to $1{,}958.9$ at $n=6$, $5{,}280.8$ to $3{,}017.6$ at $n=8$, and $7{,}124.6$ to $4{,}071.2$ at $n=10$.
+\end{enumerate}
+
+\subsection{Hardened v3 Evaluation: Factorial Decomposition, Path C Transfer, Telemetry, and Scaling}\label{sec:v3-evaluation}
+
+% [HUMAN REVIEW REQUIRED] Entire Section 5.3 reports v3 hardened results verbatim from results/v3/summary_v3.md and results/v3/trace_model_faithful_validation.md.
+\textbf{[HUMAN REVIEW REQUIRED]} To isolate each mechanism and harden external baselines, v3 (\texttt{results/v3/ablation\_v3.csv}, \texttt{results/v3/telemetry\_v3.csv}, \texttt{results/v3/summary\_v3.md}) runs $8{,}460$ ablation rows ($8{,}040$ in Suite~1 across $600$ exact faithful traces, $15$ raw variants; $420$ in Suite~2 across $60$ validated-model traces at $n \in \{12, 16, 24, 32\}$, $7$ raw variants) and $3{,}360$ telemetry rows ($3{,}120$ Suite~1, $240$ Suite~2).
+Data integrity passes completely: $0$ ablation errors, $0$ validator errors, $0$ zero-test rows, $0$ telemetry errors, \texttt{cnot\_total == cnot\_encoding + cnot\_routing} on $8{,}460/8{,}460$ rows, and exact fresh-pair conservation on $3{,}360/3{,}360$ telemetry rows ($0$ external invalidations, $0$ \texttt{unknown} phase events).
+LightSABRE uses \texttt{trials=8} with three seeds (\texttt{s0, s1, s2}, summarized as \texttt{mean3} and per-metric lower bound \texttt{best3}), a compact initial layout variant (\texttt{ls\_online\_cm\_compact}), and a 2-CNOT empty-site post-pass (\texttt{2cx} and \texttt{02cx} metrics alongside \texttt{3cx}).
+Paired bootstrap uses $10{,}000$ resamples (seed $12345$, percentile $95\%$ CI).
+
+\paragraph{Pure factorial effects and synergy (\Cref{fig:v3-factorial}A).}
+% [HUMAN REVIEW REQUIRED] Pure factorial numbers from summary_v3.md Section 3a.
+\textbf{[HUMAN REVIEW REQUIRED]} Across Suite~1 pooled ($N = 600$, \texttt{cnot\_routing\_3cx}, positive $\Delta = A - B$ favors $B$):
+\begin{itemize}
+  \item Pure \texttt{relabel} with moves (\texttt{ours\_cm\_00\_m1 $-$ ours\_cm\_10\_m1}): $+392.64$ ($[+345.42, +440.36]$, $+14.55\%$); without moves (\texttt{00\_m0 $-$ 10\_m0}): $+417.00$ ($[+367.97, +466.69]$, $+13.84\%$).
+  \item Pure \texttt{relabel} with \texttt{line\_up} and moves (\texttt{ours\_cm\_01\_m1 $-$ ours\_cm\_11\_m1}): $+720.55$ ($[+651.97, +789.60]$, $+26.65\%$).
+  \item Pure \texttt{relabel} on \texttt{parity\_mbu\_aligned} (\texttt{mixed}, $\eps = 0.1$, $N = 120$, \texttt{ours\_mbu\_00\_m1 $-$ ours\_mbu\_10\_m1}): $+896.00$ ($[+769.35, +1024.68]$, $+28.55\%$).
+  \item Pure \texttt{line\_up} without \texttt{relabel} (\texttt{ours\_cm\_00\_m1 $-$ ours\_cm\_01\_m1}): $-6.47$ ($[-33.37, +19.11]$, $-0.24\%$); with \texttt{relabel} (\texttt{ours\_cm\_10\_m1 $-$ ours\_cm\_11\_m1}): $+321.44$ ($[+280.06, +364.16]$, $+13.94\%$).
+  \item \texttt{relabel $\times$ line\_up} interaction $(00\_m1 - 10\_m1) - (01\_m1 - 11\_m1)$: $-327.91$ ($[-381.33, -276.48]$, $-12.16\%$), demonstrating synergy because \texttt{line\_up} exposes swaps that \texttt{relabel} eliminates.
+  \item Pure \texttt{moves} without \texttt{relabel} (\texttt{00\_m0 $-$ 00\_m1}): $+314.61$ ($[+292.34, +337.47]$, $+10.44\%$); with \texttt{relabel} (\texttt{10\_m0 $-$ 10\_m1}): $+290.25$ ($[+267.79, +312.73]$, $+11.18\%$).
+\end{itemize}
+On the \texttt{pure} $(1,0,0)$ slice across $n = 4\text{--}10$ ($N = 120$), pure \texttt{line\_up} and the interaction are exactly $+0.00$, yet pure \texttt{relabel} with moves saves $+66.47$ CNOTs ($[+46.73, +86.56]$, $+7.70\%$; $+68.10$ / $+7.01\%$ without moves) through $k = 1$ anchor hopping.
+
+\paragraph{Path~C cross-router transfer (\Cref{fig:v3-factorial}B).}
+% [HUMAN REVIEW REQUIRED] Path C transfer numbers from summary_v3.md Section 4.
+\textbf{[HUMAN REVIEW REQUIRED]} Transferring the exact same \texttt{FreshSymmetryTracker} across Qiskit's \texttt{SabreSwap(trials=8)} (\texttt{ls\_online\_cm\_t8\_s0 $-$ ls\_online\_cm\_relabel}) reduces routing CNOTs on Suite~1 pooled ($N = 600$) by $+352.51$ ($[+313.24, +392.76]$, $+13.49\%$) on \texttt{3cx}, $+340.79$ ($[+303.03, +378.64]$, $+13.82\%$) on \texttt{2cx}, and $+336.24$ ($[+298.92, +374.79]$, $+13.72\%$) on \texttt{02cx} (total CNOTs: $+5.09\%$ \texttt{3cx}, $+5.03\%$ \texttt{2cx}, $+4.97\%$ \texttt{02cx}).
+On Suite~2 \texttt{mixed}, $\eps = 0.1$ ($n = 12\text{--}32$, $N = 30$), transfer saves $+2{,}060.60$ ($[+1593.00, +2527.50]$, $+11.58\%$) on \texttt{3cx}, $+1{,}986.27$ ($+11.76\%$) on \texttt{2cx}, and $+1{,}968.47$ ($+11.69\%$) on \texttt{02cx}.
+Both \texttt{pure} slices span $0$: Suite~1 \texttt{pure} gives $+12.75$ ($[-8.20, +33.70]$, $+1.59\%$ \texttt{3cx}) and Suite~2 \texttt{pure} gives $-57.10$ ($[-195.21, +81.00]$, $-1.13\%$ \texttt{3cx}).
+
+\paragraph{Hardened head-to-head comparisons.}
+% [HUMAN REVIEW REQUIRED] Hardened head-to-head numbers from summary_v3.md Section 5.
+\textbf{[HUMAN REVIEW REQUIRED]} Table~\ref{tab:v3-h2h} summarizes \texttt{opponent $-$ ours\_cm\_11\_m1} (positive favors \texttt{ours\_cm\_11\_m1}).
+On Suite~1 pooled ($N = 600$), \texttt{ours\_cm\_11\_m1} beats every online LightSABRE variant across \texttt{3cx}, \texttt{2cx}, and \texttt{02cx}: $+26.23\%$ / $+21.88\%$ vs.\ \texttt{ls\_online\_cm\_t8\_mean3}, $+20.49\%$ / $+15.99\%$ vs.\ \texttt{ls\_online\_cm\_t8\_best3}, $+24.08\%$ / $+19.59\%$ vs.\ \texttt{ls\_online\_cm\_compact}, and $+12.27\%$ / $+6.64\%$ vs.\ \texttt{ls\_online\_cm\_relabel} (\texttt{3cx} / \texttt{2cx} routing).
+We also report every regime where hardened LightSABRE ties or wins:
+\begin{itemize}
+  \item \textbf{Suite~1 \texttt{pure}, $\eps = 0.1$ ($N = 120$).} \texttt{ls\_online\_cm\_t8\_best3} wins by $-60.05$ ($[-79.58, -41.19]$, $-8.15\%$) on \texttt{3cx} and $-107.29$ ($[-129.07, -86.00]$, $-15.55\%$) on \texttt{2cx}; \texttt{ls\_online\_cm\_t8\_mean3} loses on \texttt{3cx} ($+21.82$) but wins on \texttt{2cx} ($-30.11$, $[-48.25, -12.94]$); \texttt{ls\_online\_cm\_compact} ties on \texttt{3cx} ($-0.07$) and wins on \texttt{2cx} ($-50.10$); \texttt{ls\_online\_cm\_relabel} ties on \texttt{3cx} ($-5.80$, $[-23.21, +11.57]$) and wins on \texttt{2cx} ($-60.41$, $[-79.02, -42.59]$).
+  \item \textbf{Suite~2 \texttt{mixed}, $\eps = 0.1$ ($n = 12\text{--}32$, $N = 30$).} \texttt{ls\_online\_cm\_relabel} ties on \texttt{3cx} ($+328.73$, $[-36.04, +676.27]$, $+2.09\%$) and wins on \texttt{2cx} ($-502.90$, $[-1024.39, -26.49]$, $-3.38\%$) and \texttt{02cx} ($-534.90$, $-3.60\%$).
+  \item \textbf{Suite~2 \texttt{pure}, $\eps = 0.1$ ($n = 12\text{--}32$, $N = 30$).} Both \texttt{ls\_online\_cm\_t8\_s0} ($-478.60$, $[-686.07, -284.87]$, $-9.48\%$ \texttt{3cx}; $-780.07$ \texttt{2cx}) and \texttt{ls\_online\_cm\_relabel} ($-421.50$, $[-650.17, -214.47]$, $-8.26\%$ \texttt{3cx}; $-735.23$ \texttt{2cx}) beat \texttt{ours\_cm\_11\_m1}.
+  \item \textbf{Offline full-trace oracle \texttt{ls\_offline\_cm\_t8}.} Beats \texttt{ours\_cm\_11\_m1} on Suite~1 pooled by $-172.22$ ($[-209.07, -135.94]$, $-9.51\%$ routing \texttt{3cx}; $-238.97$ / $-13.70\%$ \texttt{2cx}; $-2.81\%$ total \texttt{3cx}), Suite~2 \texttt{mixed} by $-1{,}764.17$ ($-12.94\%$ routing \texttt{3cx}), and Suite~2 \texttt{pure} by $-2{,}624.10$ ($-90.38\%$ routing \texttt{3cx}). On Suite~1 \texttt{mixed}, $\eps = 0.1$, it ties on \texttt{3cx} ($-1.40$, $[-68.38, +66.46]$) and wins on \texttt{2cx} ($-86.94$).
+\end{itemize}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{\textbf{[HUMAN REVIEW REQUIRED]} Hardened v3 routing CNOT head-to-head contrasts (\texttt{opponent $-$ ours\_cm\_11\_m1}, positive favors \texttt{ours\_cm\_11\_m1}; \texttt{results/v3/summary\_v3.md}, Section~5). All LightSABRE baselines use \texttt{trials=8} with 2-CNOT post-pass (\texttt{2cx}).}
+  \label{tab:v3-h2h}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}llrrrrr@{}}
+    \toprule
+    Slice ($N$) & Opponent & \texttt{3cx} $\Delta$ & \texttt{3cx} rel. & \texttt{2cx} $\Delta$ & \texttt{2cx} rel. & \texttt{3cx} 95\% CI \\
+    \midrule
+    S1 pooled ($600$) & \texttt{ls\_online\_cm\_t8\_mean3} & $+705.25$ & $+26.23\%$ & $+555.74$ & $+21.88\%$ & $[+637.19, +771.88]$ \\
+    S1 pooled ($600$) & \texttt{ls\_online\_cm\_t8\_best3} & $+511.07$ & $+20.49\%$ & $+377.55$ & $+15.99\%$ & $[+453.13, +568.98]$ \\
+    S1 pooled ($600$) & \texttt{ls\_online\_cm\_compact}   & $+629.16$ & $+24.08\%$ & $+483.36$ & $+19.59\%$ & $[+565.21, +693.73]$ \\
+    S1 pooled ($600$) & \texttt{ls\_online\_cm\_relabel}   & $+277.52$ & $+12.27\%$ & $+141.01$ & $+6.64\%$  & $[+238.17, +317.41]$ \\
+    S1 pooled ($600$) & \texttt{ls\_offline\_cm\_t8}       & $-172.22$ & $-9.51\%$  & $-238.97$ & $-13.70\%$ & $[-209.07, -135.94]$ \\
+    \midrule
+    S1 \texttt{pure} ($120$) & \texttt{ls\_online\_cm\_t8\_best3} & $-60.05$ & $-8.15\%$ & $-107.29$ & $-15.55\%$ & $[-79.58, -41.19]$ \\
+    S1 \texttt{pure} ($120$) & \texttt{ls\_online\_cm\_relabel}   & $-5.80$  & $-0.73\%$ & $-60.41$  & $-8.20\%$  & $[-23.21, +11.57]$ \\
+    S2 \texttt{mixed} ($30$) & \texttt{ls\_online\_cm\_t8\_s0}    & $+2{,}389.33$ & $+13.43\%$ & $+1{,}483.37$ & $+8.79\%$  & $[+2092.16, +2712.20]$ \\
+    S2 \texttt{mixed} ($30$) & \texttt{ls\_online\_cm\_relabel}   & $+328.73$     & $+2.09\%$  & $-502.90$     & $-3.38\%$  & $[-36.04, +676.27]$ \\
+    S2 \texttt{pure} ($30$)  & \texttt{ls\_online\_cm\_t8\_s0}    & $-478.60$     & $-9.48\%$  & $-780.07$     & $-16.43\%$ & $[-686.07, -284.87]$ \\
+    S2 \texttt{pure} ($30$)  & \texttt{ls\_online\_cm\_relabel}   & $-421.50$     & $-8.26\%$  & $-735.23$     & $-15.34\%$ & $[-650.17, -214.47]$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Mechanism telemetry, weighted cost, and T-count (\Cref{fig:v3-telemetry,fig:v3-pareto}).}
+% [HUMAN REVIEW REQUIRED] Mechanism telemetry and Pareto numbers from summary_v3.md Sections 6 & 7.
+\textbf{[HUMAN REVIEW REQUIRED]} On Suite~1 ($\eps = 0.1$, $N = 120$/spectrum), relabel opportunities occur on nearly every test (\texttt{opp/test} $= 0.9878$ \texttt{mixed}, $0.9860$ \texttt{uniform}, $0.9816$ \texttt{near\_pure}, $0.9802$ \texttt{pure}).
+For \texttt{ours\_cm\_11\_m1}, $k = 2$ (\texttt{certify} $+$ \texttt{recover}) accounts for $95.5\%$ (\texttt{mixed}), $97.3\%$ (\texttt{uniform}), $68.9\%$ (\texttt{near\_pure}), and $0.0\%$ (\texttt{pure}) of immediate CNOT savings; \texttt{pure} derives $100.0\%$ from $k = 1$ (\texttt{grow\_k1}, mean $|F_t| = 0.9802$, mean lifetime $0.0000$).
+For \texttt{ours\_cm\_11\_m1} vs.\ \texttt{ours\_mbu\_11\_m1}, weighted cost crosses at $\alpha_{\mathrm{cross}} = 0.1603$ on \texttt{mixed}, $\eps = 0.1$ ($N = 120$) and $0.1763$ on Suite~1 pooled ($N = 600$); \texttt{ls\_online\_cm\_t8\_s0} crosses \texttt{ours\_mbu\_11\_m1} at $\alpha_{\mathrm{cross}} = 0.4498$ (\texttt{mixed}, $\eps = 0.1$) and $0.4245$ (pooled).
+\texttt{ours\_mbu\_11\_m1} reduces T-count by $42.86\%$ ($8$ vs.\ $14$ T/test; Suite~1 pooled $2{,}031.19$ vs.\ $3{,}554.58$; \texttt{mixed}, $\eps = 0.1$ $2{,}502.53$ vs.\ $4{,}379.43$), while \texttt{ours\_cm\_11\_m1} reduces CNOT depth by $6.85\%$ relative to \texttt{ours\_mbu\_11\_m1} on Suite~1 pooled ($4{,}268.74$ vs.\ $4{,}582.74$; $+7.36\%$ for \texttt{ours\_mbu\_11\_m1}).
+
+\paragraph{Validated faithful-mode scaling ($n = 4\text{--}32$, \Cref{fig:v3-scaling}).}
+% [HUMAN REVIEW REQUIRED] Trace-model validation and OLS log-log exponents from trace_model_faithful_validation.md and summary_v3.md Section 8b.
+\textbf{[HUMAN REVIEW REQUIRED]} Before running Suite~2 ($n \in \{12, 16, 24, 32\}$), \texttt{results/v3/trace\_model\_faithful\_validation.md} validates \texttt{schur.trace\_model.model\_trace(..., mode="faithful")} against exact faithful generation ($1{,}200$ exact and $1{,}200$ model traces, $360$ cached exact traces reused read-only, $0$ cutoffs): Criterion~1 (post-\texttt{SkipDetermined} \texttt{swap\_test\_count}) passes $12/12$ slices and Criterion~2 (downstream routing on \texttt{mixed}, $\eps = 0.1$, $n \in \{6, 8, 10\}$) passes $9/9$ metrics.
+Over $n = 4\text{--}32$ ($\eps = 0.1$, OLS on per-$n$ means), \texttt{mixed} routing-\texttt{3cx} / total exponents are: \texttt{ours\_cm\_11\_m1} $1.883$ ($R^2 = 0.9994$) / $1.598$ ($R^2 = 0.9989$), \texttt{ours\_mbu\_11\_m1} $1.853$ / $1.584$, \texttt{ls\_online\_cm\_t8\_s0} $1.750$ / $1.565$, \texttt{ls\_online\_cm\_relabel} $1.799$ / $1.571$, and \texttt{ls\_offline\_cm\_t8} $1.787$ / $1.559$.
+Over $n = 12\text{--}32$ on \texttt{mixed}, routing-\texttt{3cx} / total slopes are $1.820$ / $1.497$ (\texttt{ours\_cm\_11\_m1}), $1.805$ / $1.484$ (\texttt{ours\_mbu\_11\_m1}), $1.622$ / $1.431$ (\texttt{ls\_online\_cm\_t8\_s0}), $1.654$ / $1.434$ (\texttt{ls\_online\_cm\_relabel}), and $1.719$ / $1.446$ (\texttt{ls\_offline\_cm\_t8}).
+On \texttt{pure} ($n = 4\text{--}32$), routing-\texttt{3cx} / total slopes are $1.955$ / $1.634$ (\texttt{ours\_cm\_11\_m1}), $2.013$ / $1.640$ (\texttt{ours\_mbu\_11\_m1}), $1.894$ / $1.595$ (\texttt{ls\_online\_cm\_t8\_s0}), $1.949$ / $1.615$ (\texttt{ls\_online\_cm\_relabel}), and $2.231$ / $1.601$ (\texttt{ls\_offline\_cm\_t8}).
+
+\subsection{Legacy v1 Continuity and Correction of the Page-8 $\alpha$ Contradiction}\label{sec:v1-continuity}
+
+\begin{table}[htbp]
+  \centering
+  \scriptsize
+  \caption{Legacy v1 primary suite (\texttt{mode="legacy"}, $24$ traces across $n \in \{6, 8, 10\}$, spectrum $(0.6, 0.3, 0.1)$, $\eps = 0.1$, $47{,}632$ requested SWAP tests, \texttt{results/final\_table.md}). Reset counts equal measurement counts on every row. Weighted cost equals $\text{Mean CNOTs} + \alpha(\text{Meas.} + \text{Resets} + \text{Cond.})$.}
+  \label{tab:v1-primary}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{@{}lrrrrrrrrrrr@{}}
+    \toprule
+    Variant & \begin{tabular}[t]{@{}r@{}}Mean\\CNOTs\end{tabular} & \begin{tabular}[t]{@{}r@{}}Enc.\\CNOTs\end{tabular} & \begin{tabular}[t]{@{}r@{}}Route\\CNOTs\end{tabular} & \begin{tabular}[t]{@{}r@{}}CNOT\\depth\end{tabular} & \begin{tabular}[t]{@{}r@{}}Total\\depth\end{tabular} & Meas. & Cond. & \begin{tabular}[t]{@{}r@{}}vs.\\Spec.\end{tabular} & $\alpha=1$ & $\alpha=5$ & $\alpha=10$ \\
+    \midrule
+    \texttt{baseline\_static}   & 149,802.7 & 67,478.7 & 82,324.0 & 141,864.0 & 153,772.0 & 1,984.7 &     0.0 & $+405.0\%$ & 153,772 & 169,649 & 189,496 \\
+    \texttt{skip\_naive}        &  29,663.7 & 13,359.2 & 16,304.5 &  28,092.0 &  30,449.5 &   392.9 &     0.0 &   $+0.0\%$ &  30,450 &  33,593 &  37,522 \\
+    \texttt{stack\_a5}          &   8,887.7 &  6,286.7 &  2,601.0 &   6,923.1 &  14,388.5 & 1,964.6 & 1,571.7 &  $-70.0\%$ &  14,389 &  36,392 &  63,896 \\
+    \texttt{stack\_a6}          &   8,501.8 &  6,286.7 &  2,215.2 &   6,534.6 &  14,958.2 & 2,350.5 & 1,954.9 &  $-71.3\%$ &  15,158 &  41,781 &  75,060 \\
+    \texttt{stack\_b6}          &   8,501.8 &  6,286.7 &  2,215.2 &   5,896.2 &  14,002.4 & 2,350.5 & 1,954.9 &  $-71.3\%$ &  15,158 &  41,781 &  75,060 \\
+    \texttt{stack\_b7}          &   9,009.5 &  6,286.7 &  2,722.8 &   5,474.5 &  12,015.0 & 2,605.0 & 2,992.8 &  $-69.6\%$ &  17,212 &  50,024 &  91,038 \\
+    \texttt{stack\_a6\_margolus}&   8,894.8 &  6,679.6 &  2,215.2 &   8,106.3 &  12,993.6 & 1,564.6 & 1,169.1 &  $-70.0\%$ &  13,193 &  30,386 &  51,878 \\
+    \texttt{stack\_a5\_fredkin} &  15,653.0 & 13,359.2 &  2,293.8 &  14,081.3 &  16,438.8 &   392.9 &     0.0 &  $-47.2\%$ &  16,439 &  19,582 &  23,511 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\Cref{tab:v1-primary} preserves continuity with the legacy v1 primary suite (\texttt{results/final\_table.md}).
+Because $80.2\%$ of the $47{,}632$ requested tests ($38{,}202$ tests, $92.7\%$ in $k=2$ recovery) repeat a measurement on an untouched pair, \texttt{skip\_naive} isolates that classical-control saving ($149{,}802.7$ to $29{,}663.7$ CNOTs, $-80.2\%$).
+Relative to \texttt{skip\_naive}, \texttt{stack\_a6} reduces CNOTs by $71.3\%$ (to $8{,}501.8$, or $-94.3\%$ relative to \texttt{baseline\_static}) and \texttt{stack\_b6} reduces CNOT depth by $79.0\%$ (from $28{,}092.0$ to $5{,}896.2$, at total depth $14{,}002.4$), while \texttt{stack\_b7} reaches CNOT depth $5{,}474.5$ ($-80.5\%$) and total depth $12{,}015.0$ at $9{,}009.5$ CNOTs.
+
+Page~8 of the submitted C191A report (\texttt{report/final/C191A\_Final\_Report.txt}, lines~587 and~588) contained a typographical contradiction stating that \texttt{stack\_a6} no longer beats \texttt{skip\_naive} ``at $\alpha = 0$.''
+At $\alpha = 0$, \texttt{stack\_a6} uses $8{,}501.8$ CNOTs against $29{,}663.7$ for \texttt{skip\_naive}.
+The break-even occurs at
+\begin{equation}
+  \alpha_{\mathrm{cross}} = \frac{29{,}663.7 - 8{,}501.8}{6{,}655.9 - 785.8} \approx 3.6,
+\end{equation}
+so \texttt{stack\_a6} loses to \texttt{skip\_naive} at $\alpha = 5$ ($41{,}781$ vs.\ $33{,}593$) and $\alpha = 10$ ($75{,}060$ vs.\ $37{,}522$).
+When mid-circuit measurement is expensive, \texttt{stack\_a6\_margolus} ($30{,}386$) and \texttt{stack\_a5\_fredkin} ($19{,}582$, routing optimizations only with no extra measurements) still beat \texttt{skip\_naive} at $\alpha = 5$.
+
+\section{Verification Bounds, Limitations, and Artifacts}\label{sec:limits}
+
+\subsection{Exact Verification Scope and Modeling Bounds}
+
+Every quantitative claim in this manuscript is bounded by its verification scope.
+\begin{itemize}
+  \item \textbf{Exact circuit proofs.} All six SWAP-test templates (\texttt{verification/qutrit\_swap\_test/verify.py}) and the teleportation gadget for $1$ to $12$ free sites (\texttt{verification/teleport/verify.py}) are verified in exact arithmetic.
+  \item \textbf{Bounded router model checking.} In \texttt{verification/grid\_router/verify.py}, the state-space search over reachable grid layouts is exhaustive for the single-layout static baseline, bounded at depth $12$ ($n = 3$) for single-feature dynamic routers, bounded at depth $3$ ($n = 3$) for the three final stacks (\texttt{stack\_a6}, \texttt{stack\_b6}, \texttt{stack\_b7}), and bounded at depth $2$ ($n = 4$) with call counters restricted to $0$ and $1$.
+  \item \textbf{Physical state-vector simulation.} Full physical qubit simulation (\texttt{src/schur/circuit\_sim.py}) covers $n \in \{2, 3, 4\}$ only ($360$ runs across $10$ model-checked v1 variants on grid and line, worst $1 - \text{fidelity} = 8.9 \times 10^{-16}$, worst leakage $= 4.4 \times 10^{-16}$); no circuit was simulated physically above $n = 4$, and no hardware noise model was applied.
+  \item \textbf{Model-generated scaling.} Legacy v1 scaling curves beyond $n = 10$ use model-generated traces (\texttt{src/schur/trace\_model.py}) and stop at $n = 64$; on the grid, \texttt{stack\_a6} scales as $O(n^{1.473})$ vs.\ $O(n^{1.581})$ for \texttt{skip\_naive} ($187{,}940$ vs.\ $807{,}292$ CNOTs at $n = 64$), with routing ($102{,}532$) overtaking encoding ($85{,}408$) between $n = 32$ and $n = 48$ (\texttt{results/scaling\_model\_fits.md}). In v3, \texttt{mode="faithful"} trace-model runs over $n \in \{12, 16, 24, 32\}$ are validated beforehand ($12/12$ Criterion~1, $9/9$ Criterion~2, $0$ cutoffs; \texttt{results/v3/trace\_model\_faithful\_validation.md}), with OLS exponents reported in \Cref{sec:v3-evaluation}.
+  \item \textbf{Open comparisons.} No comparison against a compiled quantum Schur transform~\cite{BCH06} was performed, and discarding finished blocks to reuse qubits (eliminating $3.9\%$ of \texttt{stack\_a4} routing) was not implemented.
+\end{itemize}
+
+Even our best compiled circuits require $8{,}500$ to $13{,}000$ CNOTs, $12{,}000$ to $19{,}000$ total layers, and $1{,}000$ to $2{,}600$ mid-circuit measurements at $n = 6$ to $10$, placing full execution in the fault-tolerant or low-error regime rather than near-term noisy hardware.
+
+% [HUMAN REVIEW REQUIRED] Remark 1 cites Theorem 3 of docs/LOCAL_PROTOCOL.md, which awaits human verification.
+\begin{remark}[2D-grid transport motivation from \texttt{docs/LOCAL\_PROTOCOL.md}]\label{rem:transport}
+\textbf{[HUMAN REVIEW REQUIRED]} Theorem~3 of the separate research note \texttt{docs/LOCAL\_PROTOCOL.md} proves that any terminating protocol in class $\mathcal{C}$ (using only projective SWAP tests and SWAP gates on one qudit per site, without ancillas or teleportation) that samples within $\eps \in (0, 1/4]$ on $\sigma_0$ and $\sigma_1$ incurs 2D-grid Manhattan transport cost $\Omega\big(n \min(\sqrt{n}, 1/\sqrt{\eps})\big)$ with probability at least $1/2$.
+As recorded in \texttt{docs/LOCAL\_PROTOCOL.md}, that proof was agent-drafted and audited across \texttt{inherit} and \texttt{flash} Hydrogen tiers, and awaits human verification.
+We cite it only as structural motivation for why 2D-grid routing grows superlinearly as $n$ scales, and keep the walking-block constructions of \texttt{docs/LOCAL\_PROTOCOL.md} separate from this paper.
+\end{remark}
+
+\subsection{Artifacts, Reproducibility, and Acknowledgments}\label{sec:artifacts}
+
+Self-contained OpenQASM~3.0 circuit descriptions for all six verified templates are stored under \texttt{artifacts/circuits/*.qasm} (generated by \texttt{src/schur/export\_qasm.py}).
+Work items \texttt{G1.4} (the student's hand derivation) and \texttt{G2.7} (the student-owned report) remain explicitly open and student-owned.
+A clean public snapshot without git history, third-party paper PDFs, or local paths is produced by \texttt{sh scripts/export\_public\_repo.sh <target\_dir>}, which reruns exact verification and the \texttt{pytest} suite on the exported tree.
+An Overleaf-ready source bundle (\texttt{dist/overleaf\_bundle.zip}, containing \texttt{main.tex} with rewritten \texttt{\textbackslash graphicspath\{\{figures/\}\}}, \texttt{references.bib}, and the four v3 figures) is produced by \texttt{bash scripts/build\_overleaf\_bundle.sh}.
+\todo{Insert public repository URL after publishing stripped snapshot.}
+
+\paragraph{Author contributions and AI disclosure.}
+Joel Taroreh led Goal~2 implementation, verification, v2 compilation/routing extensions, and experimental analysis; Prerit Bucha led the Section~3.1 $d = 3$ bound derivation (\texttt{G1.4} remains student-owned); Rene Villarreal contributed to the Introduction and Background.
+AI coding and writing tools assisted with baseline exploration, proof drafting/auditing, benchmark automation, and manuscript preparation, as logged in \texttt{decisions.tsv}, \texttt{hillclimb.tsv}, and \texttt{docs/REVIEW.md}.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}
